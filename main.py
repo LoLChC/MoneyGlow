@@ -518,7 +518,7 @@ async def admin_leads_dashboard(request: Request, token: str = "") -> HTMLRespon
             isim = html.escape(row["isim"] or "")
             telefon = html.escape(row["telefon"] or "")
             tel_href = html.escape(re.sub(r"[^0-9+]", "", row["telefon"] or ""))
-            hizmet = html.escape(row["hizmet"] or "Belirtilmedi")
+            hizmet = html.escape(row["hizmet"] or "Not specified")
             mesaj = html.escape(row["mesaj"] or "-")
             raw_tarih = row["olusturulma_tarihi"]
             if isinstance(raw_tarih, datetime):
@@ -555,15 +555,15 @@ async def admin_leads_dashboard(request: Request, token: str = "") -> HTMLRespon
                   </div>
                   <div class="mt-3 space-y-2 text-sm">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-xs font-medium text-slate-500">Telefon</span>
+                      <span class="text-xs font-medium text-slate-500">Phone</span>
                       <a href="tel:{tel_href}" class="font-semibold text-emerald-700 underline">{telefon}</a>
                     </div>
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-xs font-medium text-slate-500">Hizmet</span>
+                      <span class="text-xs font-medium text-slate-500">Service Requested</span>
                       <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">{hizmet}</span>
                     </div>
                     <div class="pt-1">
-                      <span class="block text-xs font-medium text-slate-500">Mesaj</span>
+                      <span class="block text-xs font-medium text-slate-500">Message</span>
                       <p class="mt-1 rounded-xl bg-slate-50 p-2.5 text-xs leading-relaxed text-slate-700">{mesaj}</p>
                     </div>
                     <div class="pt-1 text-right text-[11px] font-mono text-slate-400">{tarih} UTC</div>
@@ -581,11 +581,11 @@ async def admin_leads_dashboard(request: Request, token: str = "") -> HTMLRespon
               <thead>
                 <tr class="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
                   <th class="px-4 py-3.5">ID</th>
-                  <th class="px-4 py-3.5">Müşteri</th>
-                  <th class="px-4 py-3.5">Telefon</th>
-                  <th class="px-4 py-3.5">Hizmet</th>
-                  <th class="px-4 py-3.5">Mesaj</th>
-                  <th class="px-4 py-3.5">Tarih</th>
+                  <th class="px-4 py-3.5">Name</th>
+                  <th class="px-4 py-3.5">Phone</th>
+                  <th class="px-4 py-3.5">Service Requested</th>
+                  <th class="px-4 py-3.5">Message</th>
+                  <th class="px-4 py-3.5">Date / Time</th>
                 </tr>
               </thead>
               <tbody>
@@ -601,17 +601,17 @@ async def admin_leads_dashboard(request: Request, token: str = "") -> HTMLRespon
     else:
         content_markup = """
         <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-xs">
-          <p class="text-base font-semibold text-slate-700">Henüz kayıtlı müşteri talebi yok.</p>
-          <p class="mt-1 text-sm text-slate-500">Web sitenizdeki teklif formu doldurulduğunda talepler burada anında listelenecektir.</p>
+          <p class="text-base font-semibold text-slate-700">No leads found for this property yet.</p>
+          <p class="mt-1 text-sm text-slate-500">New inquiries submitted through your website quote form will appear here automatically.</p>
         </div>
         """
 
     html_content = f"""<!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Müşteri Talepleri | {safe_tenant}</title>
+  <title>Lead Management Dashboard | {safe_tenant}</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
@@ -619,19 +619,19 @@ async def admin_leads_dashboard(request: Request, token: str = "") -> HTMLRespon
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
       <div>
         <span class="inline-block rounded-full bg-emerald-800/80 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-200">
-          Admin Lead Paneli
+          Admin Portal
         </span>
         <h1 class="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
-          {safe_tenant} &mdash; Gelen Müşteri Talepleri
+          {safe_tenant} &mdash; Lead Management Dashboard
         </h1>
       </div>
       <div class="flex items-center gap-3">
         <div class="rounded-xl border border-emerald-800 bg-emerald-900/70 px-4 py-2 text-right">
-          <span class="block text-[11px] uppercase tracking-wider text-emerald-300">Toplam Talep</span>
+          <span class="block text-[11px] uppercase tracking-wider text-emerald-300">Total Leads</span>
           <span class="text-lg font-bold text-white">{total_leads}</span>
         </div>
         <a href="/" class="rounded-xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20">
-          Siteye Dön
+          Back to Website
         </a>
       </div>
     </div>
