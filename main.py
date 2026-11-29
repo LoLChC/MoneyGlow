@@ -3,11 +3,13 @@
 requirements.txt:
 fastapi>=0.115.0
 uvicorn[standard]>=0.30.0
+pydantic>=2.0.0
 python-multipart>=0.0.9
+psycopg2-binary>=2.9.9
 
 Kurulum ve Çalıştırma:
 1. Bağımlılıkları yükleyin:
-   pip install fastapi "uvicorn[standard]" python-multipart
+   pip install fastapi "uvicorn[standard]" pydantic python-multipart psycopg2-binary
 
 2. Geliştirme / Demo Modunda Çalıştırma:
    uvicorn main:app --host 0.0.0.0 --port 8000 --reload
@@ -29,13 +31,14 @@ import os
 from pathlib import Path
 import re
 import smtplib
-import sqlite3
 import urllib.error
 import urllib.request
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+import psycopg2
+from psycopg2.extras import RealDictCursor
 from pydantic import BaseModel, Field
 import uvicorn
 
@@ -67,51 +70,57 @@ ADMIN_ACCESS_TOKEN: str = "chc2026"
 logger = logging.getLogger("lead_backend")
 
 # =============================================================================
-# DİZİN VE VERİTABANI SABİTLERİ
+# DİZİN VE VERİTABANI SABİTLERİ (NeonDB / PostgreSQL)
 # =============================================================================
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATES_DIR = (BASE_DIR / "templates").resolve()
-DB_PATH = BASE_DIR / "leads.db"
+DATABASE_URL: str = os.getenv("DATABASE_URL", "").strip()
 
 TENANT_NAME_PATTERN = re.compile(r"^[a-zA-Z0-9_-]+$")
-SQLITE_TIMEOUT_SECONDS = 15.0
+DB_CONNECT_TIMEOUT_SECONDS = 15
 
 
 # =============================================================================
-# VERİTABANI YARDIMCILARI (Standart sqlite3 - Sıfır ORM)
+# VERİTABANI YARDIMCILARI (Saf psycopg2 + RealDictCursor - Sıfır ORM)
 # =============================================================================
-def get_db_connection() -> sqlite3.Connection:
-    """SQLite veritabanı bağlantısı döndürür."""
-    conn = sqlite3.connect(DB_PATH, timeout=SQLITE_TIMEOUT_SECONDS)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL;")
-    conn.execute("PRAGMA synchronous=NORMAL;")
-    return conn
+def get_db_connection():
+    """NeonDB (PostgreSQL) veritabanı bağlantısı döndürür."""
+    if not DATABASE_URL:
+        raise RuntimeError("DATABASE_URL ortam değişkeni tanımlı değil.")
+    return psycopg2.connect(
+        DATABASE_URL,
+        cursor_factory=RealDictCursor,
+        connect_timeout=DB_CONNECT_TIMEOUT_SECONDS,
+    )
 
 
 def init_db() -> None:
-    """Veritabanı dosyasını ve leads tablosunu oluşturur."""
-    with get_db_connection() as conn:
-        conn.execute(
-            """
-            CREATE TABLE IF NOT EXISTS leads (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                tenant_adi TEXT NOT NULL,
-                isim TEXT NOT NULL,
-                telefon TEXT NOT NULL,
-                hizmet TEXT NOT NULL DEFAULT '',
-                mesaj TEXT NOT NULL DEFAULT '',
-                olusturulma_tarihi TEXT NOT NULL
-            );
-            """
-        )
-        conn.execute(
-            """
-            CREATE INDEX IF NOT EXISTS idx_leads_tenant_adi
-            ON leads (tenant_adi);
-            """
-        )
-        conn.commit()
+    """PostgreSQL üzerinde leads tablosunu ve indeksini oluşturur."""
+    conn = get_db_connection()
+    try:
+        with conn:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS leads (
+                        id SERIAL PRIMARY KEY,
+                        tenant_adi TEXT NOT NULL,
+                        isim TEXT NOT NULL,
+                        telefon TEXT NOT NULL,
+                        hizmet TEXT NOT NULL DEFAULT '',
+                        mesaj TEXT NOT NULL DEFAULT '',
+                        olusturulma_tarihi TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                    );
+                    """
+                )
+                cursor.execute(
+                    """
+                    CREATE INDEX IF NOT EXISTS idx_leads_tenant_adi
+                    ON leads (tenant_adi);
+                    """
+                )
+    finally:
+        conn.close()
 
 
 # =============================================================================
@@ -407,20 +416,27 @@ async def create_lead(
             detail="'phone' alanı zorunludur.",
         )
 
-    olusturulma_tarihi = datetime.now(timezone.utc).isoformat()
+    olusturulma_tarihi_dt = datetime.now(timezone.utc)
+    olusturulma_tarihi = olusturulma_tarihi_dt.isoformat()
 
     try:
-        with get_db_connection() as conn:
-            cursor = conn.execute(
-                """
-                INSERT INTO leads (tenant_adi, isim, telefon, hizmet, mesaj, olusturulma_tarihi)
-                VALUES (?, ?, ?, ?, ?, ?)
-                """,
-                (tenant, isim, telefon, hizmet, mesaj, olusturulma_tarihi),
-            )
-            conn.commit()
-            lead_id = cursor.lastrowid
-    except sqlite3.Error as exc:
+        conn = get_db_connection()
+        try:
+            with conn:
+                with conn.cursor() as cursor:
+                    cursor.execute(
+                        """
+                        INSERT INTO leads (tenant_adi, isim, telefon, hizmet, mesaj, olusturulma_tarihi)
+                        VALUES (%s, %s, %s, %s, %s, %s)
+                        RETURNING id;
+                        """,
+                        (tenant, isim, telefon, hizmet, mesaj, olusturulma_tarihi_dt),
+                    )
+                    inserted = cursor.fetchone()
+                    lead_id = inserted["id"] if inserted else None
+        finally:
+            conn.close()
+    except (psycopg2.Error, RuntimeError) as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Lead veritabanına kaydedilemedi.",
@@ -469,17 +485,23 @@ async def admin_leads_dashboard(request: Request, token: str = "") -> HTMLRespon
     tenant = resolve_tenant(request)
 
     try:
-        with get_db_connection() as conn:
-            rows = conn.execute(
-                """
-                SELECT id, tenant_adi, isim, telefon, hizmet, mesaj, olusturulma_tarihi
-                FROM leads
-                WHERE tenant_adi = ?
-                ORDER BY id DESC
-                """,
-                (tenant,),
-            ).fetchall()
-    except sqlite3.Error as exc:
+        conn = get_db_connection()
+        try:
+            with conn:
+                with conn.cursor() as cursor:
+                    cursor.execute(
+                        """
+                        SELECT id, tenant_adi, isim, telefon, hizmet, mesaj, olusturulma_tarihi
+                        FROM leads
+                        WHERE tenant_adi = %s
+                        ORDER BY id DESC;
+                        """,
+                        (tenant,),
+                    )
+                    rows = cursor.fetchall()
+        finally:
+            conn.close()
+    except (psycopg2.Error, RuntimeError) as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Talepler veritabanından okunamadı.",
@@ -498,7 +520,12 @@ async def admin_leads_dashboard(request: Request, token: str = "") -> HTMLRespon
             tel_href = html.escape(re.sub(r"[^0-9+]", "", row["telefon"] or ""))
             hizmet = html.escape(row["hizmet"] or "Belirtilmedi")
             mesaj = html.escape(row["mesaj"] or "-")
-            tarih = html.escape((row["olusturulma_tarihi"] or "")[:19].replace("T", " "))
+            raw_tarih = row["olusturulma_tarihi"]
+            if isinstance(raw_tarih, datetime):
+                tarih_str = raw_tarih.strftime("%Y-%m-%d %H:%M:%S")
+            else:
+                tarih_str = str(raw_tarih or "")[:19].replace("T", " ")
+            tarih = html.escape(tarih_str)
 
             desktop_rows_html.append(
                 f"""
