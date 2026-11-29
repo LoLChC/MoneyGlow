@@ -23,12 +23,15 @@ from email.message import EmailMessage
 import hmac
 import html
 import ipaddress
+import json
 import logging
 import os
 from pathlib import Path
 import re
 import smtplib
 import sqlite3
+import urllib.error
+import urllib.request
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -46,12 +49,15 @@ import uvicorn
 ACTIVE_TENANT: str | None = None
 
 # =============================================================================
-# ANLIK E-POSTA BİLDİRİMİ (SMTP) VE İŞLETME E-POSTA HARİTASI
+# HİBRİT E-POSTA MOTORU (RESEND API + SMTP FALLBACK) VE İŞLETME HARİTASI
 # =============================================================================
-SMTP_SERVER: str = os.environ.get("SMTP_SERVER", "smtp.gmail.com")
-SMTP_PORT: int = int(os.environ.get("SMTP_PORT", "587"))
-SMTP_USER: str = os.environ.get("SMTP_USER", "ornek@gmail.com")
-SMTP_PASS: str = os.environ.get("SMTP_PASS", "uygulama_sifresi")
+RESEND_API_KEY: str = os.getenv("RESEND_API_KEY", "").strip()
+RESEND_FROM_EMAIL: str = os.getenv("RESEND_FROM_EMAIL", "onboarding@resend.dev").strip()
+
+SMTP_SERVER: str = os.getenv("SMTP_SERVER", "smtp.gmail.com").strip()
+SMTP_PORT: int = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USER: str = os.getenv("SMTP_USER", "").strip()
+SMTP_PASS: str = os.getenv("SMTP_PASS", "").strip()
 
 TENANT_EMAILS: dict[str, str] = {
     "leostreeservice": "chcroot55@gmail.com",
@@ -276,7 +282,7 @@ async def ping() -> JSONResponse:
 
 
 # =============================================================================
-# ARKA PLAN E-POSTA GÖNDERİMİ & LEAD TOPLAMA API ENDPOINT'İ
+# ARKA PLAN HİBRİT E-POSTA MOTORU & LEAD TOPLAMA API ENDPOINT'İ
 # =============================================================================
 def send_lead_email_task(
     recipient_email: str,
@@ -288,42 +294,79 @@ def send_lead_email_task(
     mesaj: str,
     olusturulma_tarihi: str,
 ) -> None:
-    """Yeni müşteri talebini arka planda SMTP üzerinden ilgili işletmeye e-posta olarak gönderir."""
-    msg = EmailMessage()
-    msg["Subject"] = f"Yeni Müşteri Talebi - {tenant} (#{lead_id})"
-    msg["From"] = SMTP_USER
-    msg["To"] = recipient_email
+    """
+    Hibrit Mail Motoru:
+    1. RESEND_API_KEY tanımlıysa urllib.request + json ile Resend API üzerinden gönderir.
+    2. RESEND_API_KEY yoksa ve SMTP_USER tanımlıysa smtplib ile SMTP üzerinden gönderir.
+    3. Hiçbiri tanımlı değilse sessizce pass geçer.
+    """
+    form_verileri = "\n".join(
+        [
+            "Yeni Müşteri Talebi Alındı",
+            "==========================================",
+            f"Talep No      : #{lead_id}",
+            f"İşletme       : {tenant}",
+            f"Müşteri Adı   : {isim}",
+            f"Telefon       : {telefon}",
+            f"Hizmet        : {hizmet or 'Belirtilmedi'}",
+            f"Tarih (UTC)   : {olusturulma_tarihi}",
+            "------------------------------------------",
+            "Mesaj:",
+            mesaj or "(Mesaj girilmedi)",
+            "==========================================",
+        ]
+    )
 
-    body_lines = [
-        "Yeni Müşteri Talebi Alındı",
-        "==========================================",
-        f"Talep No      : #{lead_id}",
-        f"İşletme       : {tenant}",
-        f"Müşteri Adı   : {isim}",
-        f"Telefon       : {telefon}",
-        f"Hizmet        : {hizmet or 'Belirtilmedi'}",
-        f"Tarih (UTC)   : {olusturulma_tarihi}",
-        "------------------------------------------",
-        "Mesaj:",
-        mesaj or "(Mesaj girilmedi)",
-        "==========================================",
-    ]
-    msg.set_content("\n".join(body_lines))
+    if RESEND_API_KEY:
+        payload = json.dumps(
+            {
+                "from": RESEND_FROM_EMAIL,
+                "to": [recipient_email],
+                "subject": "Yeni Müşteri Talebi",
+                "text": form_verileri,
+            }
+        ).encode("utf-8")
 
-    try:
-        if SMTP_PORT == 465:
-            with smtplib.SMTP_SSL(SMTP_SERVER, SMTP_PORT, timeout=15) as server:
-                server.login(SMTP_USER, SMTP_PASS)
-                server.send_message(msg)
-        else:
-            with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=15) as server:
-                server.ehlo()
-                server.starttls()
-                server.ehlo()
-                server.login(SMTP_USER, SMTP_PASS)
-                server.send_message(msg)
-    except Exception as exc:
-        logger.warning("Lead e-postası gönderilemedi (%s): %s", tenant, exc)
+        req = urllib.request.Request(
+            url="https://api.resend.com/emails",
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {RESEND_API_KEY}",
+                "Content-Type": "application/json",
+                "User-Agent": "LeadEngine/1.0",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                resp.read()
+        except (urllib.error.HTTPError, urllib.error.URLError, Exception) as exc:
+            logger.warning("Resend API e-postası gönderilemedi (%s): %s", tenant, exc)
+
+    elif SMTP_USER:
+        msg = EmailMessage()
+        msg["Subject"] = "Yeni Müşteri Talebi"
+        msg["From"] = SMTP_USER
+        msg["To"] = recipient_email
+        msg.set_content(form_verileri)
+
+        try:
+            if SMTP_PORT == 465:
+                with smtplib.SMTP_SSL(SMTP_SERVER, SMTP_PORT, timeout=15) as server:
+                    server.login(SMTP_USER, SMTP_PASS)
+                    server.send_message(msg)
+            else:
+                with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=15) as server:
+                    server.ehlo()
+                    server.starttls()
+                    server.ehlo()
+                    server.login(SMTP_USER, SMTP_PASS)
+                    server.send_message(msg)
+        except Exception as exc:
+            logger.warning("SMTP lead e-postası gönderilemedi (%s): %s", tenant, exc)
+
+    else:
+        pass
 
 
 class LeadPayload(BaseModel):
