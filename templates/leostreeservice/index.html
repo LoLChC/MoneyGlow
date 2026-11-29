@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leo's Landscape Tree Service | Crane Tree Removal, Pruning &amp; Storm Cleanup in Marietta, GA</title>
+  <meta name="description" content="Trusted local tree care in Marietta, GA. Leo's Landscape Tree Service serves Marietta, Atlanta, Powder Springs, Dallas, Acworth, Hiram, Mableton, Sandy Springs, Sandy Plains, and Woodstock with crane tree removal, pruning, and 24/7 storm cleanup. Call (404) 319-6375.">
+  <meta name="keywords" content="tree service Marietta GA, tree removal Marietta GA, tree service Atlanta GA, tree removal Powder Springs, tree service Dallas GA, tree service Acworth, tree service Hiram GA, tree service Mableton, tree service Sandy Springs, tree service Sandy Plains, tree service Woodstock GA, Leo's Landscape Tree Service">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1b3b2b">
+
+  <!-- Local Business Favicon -->
+  <link rel="icon" type="image/jpeg" href="./favico.jpg">
+  <link rel="apple-touch-icon" href="./favico.jpg">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Leo's Landscape Tree Service | Marietta, GA &amp; Metro Atlanta Tree Specialists">
+  <meta property="og:description" content="Licensed, insured crane-assisted tree removal, pruning, stump grinding, and 24/7 emergency storm cleanup across Marietta and Cobb County, GA. Call (404) 319-6375.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="./2.jpg">
+
+  <!-- Organic Serif & Clean Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet.js CSS CDN (No API Key Required) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-serif: "Merriweather", Georgia, Cambria, serif;
+      --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      --color-forest: #1b3b2b;
+      --color-forest-deep: #142e21;
+      --color-olive: #4b6340;
+      --color-olive-soft: #eef3ec;
+      --color-wood: #6e4423;
+      --color-wood-warm: #8a562e;
+      --color-cream: #faf8f4;
+      --color-sand: #f2efe9;
+    }
+
+    @layer base {
+      html {
+        background-color: #faf8f4;
+        color: #1f2d24;
+        font-family: var(--font-sans);
+        scroll-padding-top: 5.5rem;
+      }
+
+      h1, h2, h3, h4 {
+        font-family: var(--font-serif);
+      }
+
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      button:focus-visible,
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid #4b6340;
+        outline-offset: 2px;
+      }
+    }
+
+    .field-control:user-invalid {
+      border-color: #b91c1c;
+    }
+    .field-control[aria-invalid="true"] {
+      border-color: #b91c1c;
+      background-color: #fef2f2;
+    }
+
+    .select-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%231b3b2b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.875rem center;
+      background-size: 1.15rem;
+      padding-right: 2.75rem;
+    }
+
+    /* Keep Leaflet map stacking cleanly beneath sticky header and lightbox */
+    #service-area-map .leaflet-pane,
+    #service-area-map .leaflet-top,
+    #service-area-map .leaflet-bottom {
+      z-index: 10;
+    }
+  </style>
+
+  <!-- LocalBusiness JSON-LD Structured Data for Marietta, GA SEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "additionalType": "https://schema.org/HomeAndConstructionBusiness",
+      "name": "Leo's Landscape Tree Service",
+      "description": "Professional crane-assisted tree removal, tree trimming and pruning, stump grinding, lot clearing, and 24/7 emergency storm cleanup serving Marietta, GA and surrounding Metro Atlanta communities.",
+      "telephone": "+1-404-319-6375",
+      "image": ["./2.jpg", "./4.jpg", "./6.jpg"],
+      "logo": "./favico.jpg",
+      "priceRange": "$$",
+      "sameAs": [
+        "https://www.facebook.com/Leostree25/",
+        "https://www.instagram.com/leos_landscape_and_tree/"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Marietta",
+        "addressRegion": "GA",
+        "postalCode": "30060",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.9526,
+        "longitude": -84.5499
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Marietta, GA" },
+        { "@type": "City", "name": "Atlanta, GA" },
+        { "@type": "City", "name": "Powder Springs, GA" },
+        { "@type": "City", "name": "Dallas, GA" },
+        { "@type": "City", "name": "Acworth, GA" },
+        { "@type": "City", "name": "Hiram, GA" },
+        { "@type": "City", "name": "Mableton, GA" },
+        { "@type": "City", "name": "Sandy Springs, GA" },
+        { "@type": "Place", "name": "Sandy Plains, GA" },
+        { "@type": "City", "name": "Woodstock, GA" }
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.7",
+        "reviewCount": "95",
+        "bestRating": "5"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Tree Care & Landscaping Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Crane-Assisted Tree Removal in Marietta, GA" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Tree Trimming & Crown Pruning" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "24/7 Emergency Storm Damage Tree Cleanup" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Stump Grinding & Root Removal" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Lot Clearing & Brush Chipping" }
+          }
+        ]
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#faf8f4] text-[#1f2d24] antialiased selection:bg-[#4b6340]/20 selection:text-[#142e21] pb-24 md:pb-0">
+
+  <!-- Top Warm Wood Announcement Ribbon -->
+  <div class="bg-[#6e4423] text-[#fdfaf5] text-xs sm:text-sm">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
+      <p class="flex items-center gap-2 font-medium">
+        <svg class="h-4 w-4 text-[#e9d8be] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+          <circle cx="12" cy="11" r="2.2" />
+        </svg>
+        <span>Marietta, GA HQ &bull; Serving Atlanta, Acworth, Woodstock, Powder Springs &amp; Cobb County &bull; 24/7 Storm Cleanup</span>
+      </p>
+      <a href="tel:+14043196375" class="inline-flex items-center gap-1.5 font-semibold text-white hover:underline">
+        <span>Free Estimates:</span>
+        <span>(404) 319-6375</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky Organic Header with Official Logo & Always-Visible Social Links -->
+  <header class="sticky top-0 z-40 border-b border-[#d9d2c5] bg-white/95 backdrop-blur-md shadow-xs">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:px-8">
+      <!-- Brand Identity with ./favico.jpg -->
+      <a href="#top" class="group flex min-w-0 items-center gap-2.5 sm:gap-3">
+        <div class="h-10 w-13 shrink-0 overflow-hidden rounded-lg border border-[#d9d2c5] bg-white shadow-xs sm:h-12 sm:w-16">
+          <img
+            src="./favico.jpg"
+            alt="Leo's Landscape Tree Service Official Logo"
+            width="128"
+            height="96"
+            class="h-full w-full object-cover object-center"
+          >
+        </div>
+        <div class="min-w-0">
+          <span class="block truncate font-serif text-sm font-bold leading-tight text-[#142e21] sm:text-lg">
+            Leo's Landscape Tree Service
+          </span>
+          <span class="block truncate text-[11px] font-medium text-[#4b6340] sm:text-xs">
+            Marietta, GA &bull; Tree Care Specialists
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-6 text-sm font-semibold text-[#2e4034] xl:flex">
+        <a href="#services" class="transition hover:text-[#6e4423]">Services</a>
+        <a href="#why-us" class="transition hover:text-[#6e4423]">Why Choose Us</a>
+        <a href="#service-area" class="transition hover:text-[#6e4423]">Service Area</a>
+        <a href="#testimonials" class="transition hover:text-[#6e4423]">Reviews</a>
+        <a href="#faq" class="transition hover:text-[#6e4423]">FAQ</a>
+      </nav>
+
+      <!-- Header Social Icons (Always Visible on Mobile & Desktop) + Phone & Quote CTAs -->
+      <div class="flex shrink-0 items-center gap-1.5 sm:gap-3">
+        <!-- Facebook & Instagram Icons Directly in Main Header Bar -->
+        <div class="flex items-center gap-1.5" role="group" aria-label="Social Media Links">
+          <a
+            href="https://www.facebook.com/Leostree25/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Leo's Landscape Tree Service on Facebook"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#d9d2c5] bg-[#faf8f4] text-[#1b3b2b] transition hover:border-[#4b6340] hover:bg-[#eef3ec] hover:text-[#4b6340]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5z" />
+            </svg>
+          </a>
+          <a
+            href="https://www.instagram.com/leos_landscape_and_tree/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Leo's Landscape Tree Service on Instagram"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#d9d2c5] bg-[#faf8f4] text-[#1b3b2b] transition hover:border-[#6e4423] hover:bg-[#eef3ec] hover:text-[#6e4423]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </div>
+
+        <a
+          href="tel:+14043196375"
+          class="hidden md:inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#4b6340]/35 bg-[#eef3ec] px-4 py-2 text-sm font-bold text-[#142e21] transition hover:bg-[#dce7d7]"
+        >
+          <svg class="h-4 w-4 text-[#4b6340]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+          <span>Call (404) 319-6375</span>
+        </a>
+        <a
+          href="#quote"
+          class="hidden sm:inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#1b3b2b] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#234b37]"
+        >
+          Free Quote
+        </a>
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#d9d2c5] bg-[#faf8f4] text-[#142e21] xl:hidden"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-nav" class="hidden border-t border-[#e5dfd3] bg-[#faf8f4] px-4 py-4 xl:hidden">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-2 text-sm font-semibold text-[#1f2d24]">
+        <a href="#services" class="rounded-lg px-3 py-2.5 hover:bg-[#eef3ec]">Tree Services</a>
+        <a href="#why-us" class="rounded-lg px-3 py-2.5 hover:bg-[#eef3ec]">Why Choose Us</a>
+        <a href="#service-area" class="rounded-lg px-3 py-2.5 hover:bg-[#eef3ec]">Our Service Area</a>
+        <a href="#testimonials" class="rounded-lg px-3 py-2.5 hover:bg-[#eef3ec]">What Our Clients Say</a>
+        <a href="#faq" class="rounded-lg px-3 py-2.5 hover:bg-[#eef3ec]">Marietta FAQ</a>
+        <a href="#quote" class="rounded-lg px-3 py-2.5 text-[#1b3b2b] hover:bg-[#eef3ec]">Get a Free Quote</a>
+        <a href="tel:+14043196375" class="mt-1 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#6e4423] px-4 py-2.5 font-bold text-white">
+          Call (404) 319-6375
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section Featuring Leo's Real Fleet (./2.jpg) & Lead Form -->
+    <section class="relative overflow-hidden bg-[#142e21] text-white">
+      <img
+        src="./2.jpg"
+        alt="Leo's Landscape Tree Service fleet including Manitex crane truck, Kenworth chip trucks, and heavy wood chipper ready for Marietta, GA tree work"
+        width="1440"
+        height="1350"
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover object-center opacity-35"
+      >
+      <div class="absolute inset-0 bg-gradient-to-r from-[#11271c]/95 via-[#142e21]/88 to-[#1b3b2b]/80"></div>
+
+      <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-20">
+        <!-- Hero Left Content -->
+        <div class="lg:col-span-7">
+          <div class="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#8fa882]/40 bg-[#1f4230]/85 px-4 py-1.5 text-xs font-semibold text-[#e6efe2] backdrop-blur-sm">
+            <span class="text-[#f4c150]" aria-hidden="true">★★★★★</span>
+            <span>4.7 Stars &bull; 95+ Google Maps Reviews Across Marietta &amp; Cobb County</span>
+          </div>
+
+          <h1 class="font-serif text-3xl font-bold leading-tight text-white sm:text-5xl lg:text-[3.15rem]">
+            Crane-Assisted Tree Removal, Pruning &amp; Storm Cleanup in
+            <span class="text-[#b8d4a7]">Marietta, GA</span>
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-[#e6ece7] sm:text-lg">
+            With our own Manitex crane trucks, commercial chippers, and experienced climbing crews, <strong class="font-semibold text-white">Leo's Landscape Tree Service</strong> safely handles tight-quarters tree removals, seasonal canopy pruning, and 24/7 emergency storm cleanup across Marietta, Atlanta, Acworth, Woodstock, Powder Springs, and surrounding communities.
+          </p>
+
+          <!-- Primary Hero CTAs -->
+          <div class="mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a
+              href="tel:+14043196375"
+              class="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl bg-[#8a562e] px-6 py-3.5 text-base font-bold text-white shadow-lg transition hover:bg-[#a46b3e]"
+            >
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+              Call (404) 319-6375
+            </a>
+            <a
+              href="#services"
+              class="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+            >
+              See Our Work &amp; Services
+            </a>
+          </div>
+
+          <!-- Clickable Real Field Action Preview Card (./4.jpg) + Emergency Dispatch Card -->
+          <div class="mt-9 grid gap-4 sm:grid-cols-2">
+            <div class="overflow-hidden rounded-2xl border border-white/15 bg-[#193627]/90 shadow-lg">
+              <button
+                type="button"
+                data-lightbox-src="./4.jpg"
+                data-lightbox-caption="Leo's Landscape Tree Service Manitex crane lifting an evergreen canopy section safely over a residential home."
+                aria-label="Enlarge crane tree removal photo"
+                class="group relative block w-full cursor-zoom-in overflow-hidden"
+              >
+                <img
+                  src="./4.jpg"
+                  alt="Leo's Landscape Tree Service Manitex crane lifting a tree section safely over a residential home"
+                  width="1440"
+                  height="1080"
+                  class="h-40 w-full object-cover transition duration-300 group-hover:scale-105"
+                >
+                <span class="absolute bottom-2 right-2 rounded-md bg-black/65 px-2 py-0.5 text-[11px] font-semibold text-white">
+                  Click to zoom
+                </span>
+              </button>
+              <div class="p-4">
+                <p class="font-serif text-sm font-bold text-white">Company-Owned Crane Precision</p>
+                <p class="mt-1 text-xs leading-relaxed text-[#d4dfd6]">
+                  We lift heavy trunks cleanly over roofs, fences, and gardens straight into our chipper without touching your lawn.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-between rounded-2xl border border-white/15 bg-[#193627]/90 p-5 shadow-lg">
+              <div>
+                <span class="inline-block rounded-md bg-[#4b6340] px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-white">
+                  24/7 Storm Response
+                </span>
+                <h2 class="mt-3 font-serif text-lg font-bold text-white">
+                  Fast Marietta &amp; Metro Dispatch
+                </h2>
+                <p class="mt-1.5 text-xs leading-relaxed text-[#d4dfd6]">
+                  Tree fallen across your carport, driveway, or roof? Our local crew and crane fleet deploy fast day or night.
+                </p>
+              </div>
+              <div class="mt-4 flex items-center gap-2 border-t border-white/15 pt-3 text-xs font-semibold text-[#b8d4a7]">
+                <span>Licensed &amp; Insured</span>
+                <span>&bull;</span>
+                <span>Free Written Estimates</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Column: Get a Free Quote Form -->
+        <aside id="quote" class="lg:col-span-5">
+          <div class="rounded-2xl border border-[#d9d2c5] bg-white p-6 text-[#1f2d24] shadow-2xl sm:p-7">
+            <div class="border-b border-[#ebe5da] pb-4">
+              <span class="inline-block rounded-full bg-[#eef3ec] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#4b6340]">
+                Free On-Site Estimate
+              </span>
+              <h2 id="quote-form-heading" class="mt-2 font-serif text-2xl font-bold text-[#142e21]">
+                Get a Free Quote
+              </h2>
+              <p class="mt-1 text-sm text-[#4e5f53]">
+                Serving Marietta, Atlanta, Acworth, Woodstock, Powder Springs &amp; nearby GA towns. Transparent pricing with zero hidden fees.
+              </p>
+            </div>
+
+            <form
+              id="lead-form"
+              action="/api/lead"
+              method="POST"
+              aria-labelledby="quote-form-heading"
+              class="mt-5 space-y-4"
+              novalidate
+            >
+              <div
+                id="lead-error"
+                role="alert"
+                class="hidden rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-sm text-red-800"
+              ></div>
+
+              <!-- Name -->
+              <div>
+                <label for="lead-name" class="mb-1.5 block text-sm font-semibold text-[#142e21]">
+                  Name <span class="text-[#8a562e]" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="lead-name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  enterkeyhint="next"
+                  placeholder="Your full name"
+                  aria-describedby="lead-name-error"
+                  class="field-control min-h-[48px] w-full rounded-xl border border-[#cfc6b6] bg-[#faf8f4] px-3.5 py-2.5 text-base text-[#142e21] placeholder:text-[#7c877e] transition focus:border-[#4b6340] focus:bg-white focus:outline-none"
+                >
+                <p id="lead-name-error" class="mt-1 hidden text-xs text-red-700"></p>
+              </div>
+
+              <!-- Phone -->
+              <div>
+                <label for="lead-phone" class="mb-1.5 block text-sm font-semibold text-[#142e21]">
+                  Phone <span class="text-[#8a562e]" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="lead-phone"
+                  name="phone"
+                  required
+                  autocomplete="tel"
+                  inputmode="tel"
+                  enterkeyhint="next"
+                  placeholder="(404) 555-0192"
+                  aria-describedby="lead-phone-error"
+                  class="field-control min-h-[48px] w-full rounded-xl border border-[#cfc6b6] bg-[#faf8f4] px-3.5 py-2.5 text-base text-[#142e21] placeholder:text-[#7c877e] transition focus:border-[#4b6340] focus:bg-white focus:outline-none"
+                >
+                <p id="lead-phone-error" class="mt-1 hidden text-xs text-red-700"></p>
+              </div>
+
+              <!-- Service -->
+              <div>
+                <label for="lead-service" class="mb-1.5 block text-sm font-semibold text-[#142e21]">
+                  Service <span class="text-[#8a562e]" aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="lead-service"
+                  name="service"
+                  required
+                  aria-describedby="lead-service-error"
+                  class="field-control select-control min-h-[48px] w-full rounded-xl border border-[#cfc6b6] bg-[#faf8f4] px-3.5 py-2.5 text-base text-[#142e21] transition focus:border-[#4b6340] focus:bg-white focus:outline-none"
+                >
+                  <option value="" disabled selected>Select a tree service...</option>
+                  <option value="Crane-Assisted Tree Removal">Crane-Assisted Tree Removal</option>
+                  <option value="24/7 Emergency Storm Cleanup">24/7 Emergency Storm Cleanup</option>
+                  <option value="Tree Trimming & Pruning">Tree Trimming &amp; Pruning</option>
+                  <option value="Stump Grinding & Root Removal">Stump Grinding &amp; Root Removal</option>
+                  <option value="Lot & Brush Clearing">Lot &amp; Brush Clearing</option>
+                  <option value="Hazardous Tree Assessment">Hazardous Tree Assessment</option>
+                </select>
+                <p id="lead-service-error" class="mt-1 hidden text-xs text-red-700"></p>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label for="lead-message" class="mb-1.5 block text-sm font-semibold text-[#142e21]">
+                  Message <span class="text-[#8a562e]" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="lead-message"
+                  name="message"
+                  rows="3"
+                  required
+                  enterkeyhint="done"
+                  placeholder="Tell us your city (e.g., Marietta, Acworth, Powder Springs), tree size, or storm issue..."
+                  aria-describedby="lead-message-error"
+                  class="field-control min-h-[96px] w-full rounded-xl border border-[#cfc6b6] bg-[#faf8f4] px-3.5 py-2.5 text-base text-[#142e21] placeholder:text-[#7c877e] transition focus:border-[#4b6340] focus:bg-white focus:outline-none"
+                ></textarea>
+                <p id="lead-message-error" class="mt-1 hidden text-xs text-red-700"></p>
+              </div>
+
+              <button
+                type="submit"
+                id="lead-submit-btn"
+                class="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1b3b2b] px-5 py-3.5 text-base font-bold text-white shadow-md transition hover:bg-[#234b37] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <span id="lead-btn-label">Request My Free Quote</span>
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+
+              <p class="text-center text-xs text-[#5d6c61]">
+                Need immediate dispatch? Call <a href="tel:+14043196375" class="font-bold text-[#6e4423] underline">(404) 319-6375</a>
+              </p>
+            </form>
+
+            <!-- Confirmation Message Shown on Successful /api/lead POST -->
+            <div
+              id="lead-success"
+              role="status"
+              aria-live="polite"
+              tabindex="-1"
+              class="hidden mt-6 rounded-2xl border border-[#4b6340]/35 bg-[#eef3ec] p-6 text-center"
+            >
+              <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#1b3b2b] text-white">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+              </div>
+              <p class="font-serif text-xl font-bold text-[#142e21]">
+                Thank you! We'll contact you shortly.
+              </p>
+              <p class="mt-2 text-sm text-[#3c4d41]">
+                Your estimate request has been sent to our Marietta tree crew. For urgent storm hazards, call us directly below.
+              </p>
+              <a
+                href="tel:+14043196375"
+                class="mt-4 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#6e4423] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#8a562e]"
+              >
+                Call (404) 319-6375
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Local Trust Strip -->
+    <section aria-label="Marietta Tree Service Highlights" class="border-b border-[#e5dfd3] bg-[#f2efe9] py-8">
+      <div class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1b3b2b] text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-serif text-sm font-bold text-[#142e21]">Licensed &amp; Insured</p>
+            <p class="text-xs text-[#546357]">Complete home protection</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#4b6340] text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-serif text-sm font-bold text-[#142e21]">24/7 Storm Response</p>
+            <p class="text-xs text-[#546357]">Rapid Marietta dispatch</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#6e4423] text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.25l2.95 5.98 6.6.96-4.77 4.65 1.13 6.57L12 17.31l-5.91 3.1 1.13-6.57-4.77-4.65 6.6-.96L12 2.25z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-serif text-sm font-bold text-[#142e21]">4.7 ★ Google Rated</p>
+            <p class="text-xs text-[#546357]">95+ local homeowner reviews</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1b3b2b] text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-serif text-sm font-bold text-[#142e21]">Own Crane &amp; Chippers</p>
+            <p class="text-xs text-[#546357]">No middleman markups</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section (All 6 Real Local Photos with Click-to-Enlarge Lightbox) -->
+    <section id="services" class="bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="inline-block rounded-full bg-[#eef3ec] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#4b6340]">
+            Real Equipment &amp; Proven Field Work (Click Any Photo to Enlarge)
+          </span>
+          <h2 class="mt-3 font-serif text-3xl font-bold text-[#142e21] sm:text-4xl">
+            Tree Removal, Pruning &amp; Storm Cleanup Services
+          </h2>
+          <p class="mt-3 text-base leading-relaxed text-[#4e5f53]">
+            Every photo below shows our real crew, heavy-duty crane trucks, and field results across Marietta and Greater Atlanta. Click any photo to inspect our work up close.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Service 1: Crane-Assisted Tree Removal (./4.jpg) -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#e5dfd3] bg-[#faf8f4] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <button
+              type="button"
+              data-lightbox-src="./4.jpg"
+              data-lightbox-caption="Crane-Assisted Tree Removal — Manitex 40124S crane and CAT wood chipper on site."
+              aria-label="Enlarge crane-assisted tree removal photo"
+              class="relative block w-full cursor-zoom-in overflow-hidden text-left"
+            >
+              <img
+                src="./4.jpg"
+                alt="Leo's Landscape Tree Service Manitex crane removing a tall evergreen section above a residential home in Marietta, GA"
+                width="1440"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+                class="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+              >
+              <span class="absolute bottom-2.5 right-2.5 rounded-md bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white">
+                Click to expand
+              </span>
+            </button>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#6e4423]">Zero-Impact Aerial Rigging</span>
+                <h3 class="mt-1.5 font-serif text-xl font-bold text-[#142e21]">
+                  Crane-Assisted Tree Removal
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#46564b]">
+                  Our Manitex 40124S crane safely lifts towering pines and heavy hardwood sections straight up and away from roofs, decks, and manicured lawns directly into our waiting wood chipper.
+                </p>
+              </div>
+              <a href="#quote" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#1b3b2b] hover:text-[#6e4423]">
+                Request Crane Quote &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 2: 24/7 Emergency Storm Cleanup (./1.jpg) -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#4b6340]/35 bg-[#eef3ec] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <button
+              type="button"
+              data-lightbox-src="./1.jpg"
+              data-lightbox-caption="24/7 Emergency Storm Cleanup — Safely extracting a fallen tree from a wooden carport and vehicle."
+              aria-label="Enlarge emergency storm cleanup photo"
+              class="relative block w-full cursor-zoom-in overflow-hidden text-left"
+            >
+              <img
+                src="./1.jpg"
+                alt="Fallen storm-damaged tree resting on a wooden carport over a vehicle with Leo's emergency boom truck arriving on site"
+                width="1440"
+                height="1309"
+                loading="lazy"
+                decoding="async"
+                class="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+              >
+              <span class="absolute bottom-2.5 right-2.5 rounded-md bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white">
+                Click to expand
+              </span>
+            </button>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <span class="inline-block rounded-md bg-[#6e4423] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
+                  24/7 Emergency Response
+                </span>
+                <h3 class="mt-2 font-serif text-xl font-bold text-[#142e21]">
+                  Emergency Storm &amp; Fallen Tree Cleanup
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#38493d]">
+                  When storms drop heavy limbs onto carports, roofs, driveways, or vehicles, our crew carefully rigs and removes the weight without causing secondary structural damage—and documents everything for insurance.
+                </p>
+              </div>
+              <a href="tel:+14043196375" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#6e4423] hover:underline">
+                Call (404) 319-6375 &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 3: Close-Quarters Technical Felling (./6.jpg) -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#e5dfd3] bg-[#faf8f4] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <button
+              type="button"
+              data-lightbox-src="./6.jpg"
+              data-lightbox-caption="Close-Quarters Technical Felling — Certified safety gear and precision directional cutting beside a home."
+              aria-label="Enlarge close-quarters tree felling photo"
+              class="relative block w-full cursor-zoom-in overflow-hidden text-left"
+            >
+              <img
+                src="./6.jpg"
+                alt="Leo's arborist in high-visibility safety gear and climbing harness making a precision chainsaw cut on a large oak trunk beside a house"
+                width="1080"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+                class="h-56 w-full object-cover object-top transition duration-500 group-hover:scale-105"
+              >
+              <span class="absolute bottom-2.5 right-2.5 rounded-md bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white">
+                Click to expand
+              </span>
+            </button>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#6e4423]">Tight-Space Specialists</span>
+                <h3 class="mt-1.5 font-serif text-xl font-bold text-[#142e21]">
+                  Close-Quarters &amp; Hazardous Felling
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#46564b]">
+                  Large trunks growing just inches from siding, porches, or power drops demand disciplined directional cuts, full PPE, and experienced rigging so every section drops exactly as planned.
+                </p>
+              </div>
+              <a href="#quote" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#1b3b2b] hover:text-[#6e4423]">
+                Book Safety Inspection &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 4: Canopy Pruning & Yard Care (./3.jpg) -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#e5dfd3] bg-[#faf8f4] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <button
+              type="button"
+              data-lightbox-src="./3.jpg"
+              data-lightbox-caption="Tree Trimming &amp; Landscape Care — Clean backyard mulch and safe trimmed oak canopies over family play areas."
+              aria-label="Enlarge backyard tree trimming and landscape photo"
+              class="relative block w-full cursor-zoom-in overflow-hidden text-left"
+            >
+              <img
+                src="./3.jpg"
+                alt="Sunlit Marietta backyard and wooden play area shaded by healthy trimmed oak canopies and fresh red mulch"
+                width="1440"
+                height="1800"
+                loading="lazy"
+                decoding="async"
+                class="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+              >
+              <span class="absolute bottom-2.5 right-2.5 rounded-md bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white">
+                Click to expand
+              </span>
+            </button>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#6e4423]">Healthy Shade &amp; Clearance</span>
+                <h3 class="mt-1.5 font-serif text-xl font-bold text-[#142e21]">
+                  Tree Trimming &amp; Landscape Care
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#46564b]">
+                  Selective deadwood removal, roof clearance pruning, and backyard mulching keep mature Marietta hardwoods safe over patios and play areas while letting healthy sunlight reach your yard.
+                </p>
+              </div>
+              <a href="#quote" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#1b3b2b] hover:text-[#6e4423]">
+                Schedule Pruning Quote &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 5: Low-Clearance Stump Cutting & Grinding (./5.jpg) -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#e5dfd3] bg-[#faf8f4] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <button
+              type="button"
+              data-lightbox-src="./5.jpg"
+              data-lightbox-caption="Stump Cutting &amp; Grinding — Clean low-clearance stump cut right beside house steps and AC unit."
+              aria-label="Enlarge low-cut stump photo"
+              class="relative block w-full cursor-zoom-in overflow-hidden text-left"
+            >
+              <img
+                src="./5.jpg"
+                alt="Clean low-cut tree stump right next to residential steps and AC unit with a Stihl chainsaw resting on the wood"
+                width="1080"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+                class="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+              >
+              <span class="absolute bottom-2.5 right-2.5 rounded-md bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white">
+                Click to expand
+              </span>
+            </button>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#6e4423]">Foundation &amp; Gate Friendly</span>
+                <h3 class="mt-1.5 font-serif text-xl font-bold text-[#142e21]">
+                  Stump Cutting &amp; Stump Grinding
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#46564b]">
+                  Whether a stump sits right beside concrete steps, HVAC units, or fenced backyard gates, we make clean flush cuts and grind roots below grade so you can reclaim usable yard space.
+                </p>
+              </div>
+              <a href="#quote" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#1b3b2b] hover:text-[#6e4423]">
+                Get Stump Grinding Price &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 6: Lot Clearing, Chipping & Haul-Away (./2.jpg) -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#e5dfd3] bg-[#faf8f4] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <button
+              type="button"
+              data-lightbox-src="./2.jpg"
+              data-lightbox-caption="Lot Clearing &amp; Fleet Haul-Away — Leo's Kenworth chip trucks, Manitex crane, and commercial wood chipper."
+              aria-label="Enlarge Leo's truck fleet photo"
+              class="relative block w-full cursor-zoom-in overflow-hidden text-left"
+            >
+              <img
+                src="./2.jpg"
+                alt="Leo's Landscape Tree Service Kenworth chip trucks and commercial wood chipper fleet ready for lot clearing and debris hauling"
+                width="1440"
+                height="1350"
+                loading="lazy"
+                decoding="async"
+                class="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+              >
+              <span class="absolute bottom-2.5 right-2.5 rounded-md bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white">
+                Click to expand
+              </span>
+            </button>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#6e4423]">Commercial-Grade Fleet</span>
+                <h3 class="mt-1.5 font-serif text-xl font-bold text-[#142e21]">
+                  Lot Clearing &amp; Full Debris Haul-Away
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#46564b]">
+                  Backed by our high-capacity Kenworth chip trucks and CAT chippers, we handle selective lot clearing, invasive brush removal, and complete timber hauling with zero mess left behind.
+                </p>
+              </div>
+              <a href="#quote" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#1b3b2b] hover:text-[#6e4423]">
+                Book Lot Walkthrough &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section (Showcasing ./6.jpg Real Safety Gear & Precision) -->
+    <section id="why-us" class="border-y border-[#e5dfd3] bg-[#f2efe9] py-16 sm:py-20">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <!-- Left Real Action Photo Showcase -->
+        <div class="lg:col-span-5">
+          <div class="relative overflow-hidden rounded-2xl border border-[#d5ccbc] bg-white p-2.5 shadow-lg">
+            <button
+              type="button"
+              data-lightbox-src="./6.jpg"
+              data-lightbox-caption="Full Safety PPE &amp; Precision Cutting — High-visibility gear, helmet, and climbing harness in tight quarters."
+              aria-label="Enlarge safety gear and tree cutting photo"
+              class="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl text-left"
+            >
+              <img
+                src="./6.jpg"
+                alt="Leo's Landscape Tree Service technician in high-visibility workwear, safety helmet, and climbing harness cutting a massive tree near a home"
+                width="1080"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+                class="h-80 w-full rounded-xl object-cover object-top transition duration-300 group-hover:scale-105 sm:h-96"
+              >
+              <span class="absolute bottom-2.5 right-2.5 rounded-md bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white">
+                Click to expand
+              </span>
+            </button>
+            <div class="mt-3 flex items-center justify-between rounded-xl bg-[#1b3b2b] px-4 py-3 text-white">
+              <div>
+                <p class="font-serif text-sm font-bold">Headquartered in Marietta, GA</p>
+                <p class="text-xs text-[#cde0cb]">Serving Metro Atlanta &amp; Cobb / Cherokee / Paulding Counties</p>
+              </div>
+              <a href="tel:+14043196375" class="rounded-lg bg-[#8a562e] px-3 py-2 text-xs font-bold text-white hover:bg-[#a46b3e]">
+                Call Now
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Copy -->
+        <div class="lg:col-span-7">
+          <span class="inline-block rounded-full bg-[#dce7d7] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1b3b2b]">
+            Why Homeowners Choose Leo's Landscape Tree Service
+          </span>
+          <h2 class="mt-3 font-serif text-3xl font-bold text-[#142e21] sm:text-4xl">
+            Real Equipment, Certified Safety Gear &amp; Honest Local Pricing
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-[#435448]">
+            Many tree outfits rent cranes at marked-up rates or lack proper safety gear near your home. Leo's Landscape Tree Service owns our cranes, chip trucks, and heavy saws—giving homeowners across Marietta and surrounding cities faster scheduling, safer tight-lot removals, and fairer written quotes.
+          </p>
+
+          <div class="mt-7 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-[#dfd8ca] bg-white p-5">
+              <h3 class="font-serif text-base font-bold text-[#142e21]">Company-Owned Crane Fleet</h3>
+              <p class="mt-1.5 text-sm text-[#4e5f53]">
+                Our Manitex crane truck lifts heavy sections straight over roofs and fences without dragging logs across your yard.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#dfd8ca] bg-white p-5">
+              <h3 class="font-serif text-base font-bold text-[#142e21]">Full PPE &amp; Property Insurance</h3>
+              <p class="mt-1.5 text-sm text-[#4e5f53]">
+                Every crew member wears high-visibility gear, helmets, and climbing harnesses backed by full commercial liability coverage.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#dfd8ca] bg-white p-5">
+              <h3 class="font-serif text-base font-bold text-[#142e21]">North Georgia Soil &amp; Tree Pros</h3>
+              <p class="mt-1.5 text-sm text-[#4e5f53]">
+                Deep experience with shallow-rooted Georgia pines, massive water oaks, and local city tree ordinances on every job.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#dfd8ca] bg-white p-5">
+              <h3 class="font-serif text-base font-bold text-[#142e21]">Spotless Clean-Sweep Finish</h3>
+              <p class="mt-1.5 text-sm text-[#4e5f53]">
+                We chip brush on site, haul away timber, blow driveways and steps clean, and do a final walkthrough with you.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated "Our Service Area" Section with Interactive Leaflet.js Radius Map -->
+    <section id="service-area" class="border-b border-[#e5dfd3] bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="inline-block rounded-full bg-[#eef3ec] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#4b6340]">
+            Marietta HQ &amp; Greater Metro Dispatch Coverage
+          </span>
+          <h2 class="mt-3 font-serif text-3xl font-bold text-[#142e21] sm:text-4xl">
+            Our Service Area
+          </h2>
+          <p class="mt-3 text-base leading-relaxed text-[#4e5f53]">
+            Headquartered in <strong class="text-[#142e21]">Marietta, GA</strong>, our crane trucks and tree care crews rapidly serve residential and commercial properties throughout the surrounding region.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+          <!-- Aesthetic Service Areas Directory -->
+          <div class="flex flex-col justify-between rounded-2xl border border-[#e5dfd3] bg-[#faf8f4] p-6 shadow-xs lg:col-span-5">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#e5dfd3] pb-3.5">
+                <h3 class="font-serif text-xl font-bold text-[#142e21]">Communities We Serve</h3>
+                <span class="rounded-full bg-[#1b3b2b] px-3 py-1 text-xs font-bold text-white">GA Coverage</span>
+              </div>
+              <p class="mt-3 text-sm text-[#4e5f53]">
+                Free on-site estimates and 24/7 emergency storm cleanup available across all listed Georgia cities and neighborhoods:
+              </p>
+
+              <ul class="mt-5 grid grid-cols-2 gap-2.5 text-sm font-semibold text-[#142e21]">
+                <li class="flex items-center gap-2 rounded-xl border border-[#e0d9cb] bg-white px-3.5 py-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#4b6340]" aria-hidden="true"></span>
+                  <span>Marietta, GA (HQ)</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-xl border border-[#e0d9cb] bg-white px-3.5 py-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#4b6340]" aria-hidden="true"></span>
+                  <span>Atlanta, GA</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-xl border border-[#e0d9cb] bg-white px-3.5 py-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#4b6340]" aria-hidden="true"></span>
+                  <span>Powder Springs, GA</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-xl border border-[#e0d9cb] bg-white px-3.5 py-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#4b6340]" aria-hidden="true"></span>
+                  <span>Dallas, GA</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-xl border border-[#e0d9cb] bg-white px-3.5 py-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#4b6340]" aria-hidden="true"></span>
+                  <span>Acworth, GA</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-xl border border-[#e0d9cb] bg-white px-3.5 py-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#4b6340]" aria-hidden="true"></span>
+                  <span>Hiram, GA</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-xl border border-[#e0d9cb] bg-white px-3.5 py-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#4b6340]" aria-hidden="true"></span>
+                  <span>Mableton, GA</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-xl border border-[#e0d9cb] bg-white px-3.5 py-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#4b6340]" aria-hidden="true"></span>
+                  <span>Sandy Springs, GA</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-xl border border-[#e0d9cb] bg-white px-3.5 py-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#4b6340]" aria-hidden="true"></span>
+                  <span>Sandy Plains, GA</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-xl border border-[#e0d9cb] bg-white px-3.5 py-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#4b6340]" aria-hidden="true"></span>
+                  <span>Woodstock, GA</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 rounded-xl border border-[#4b6340]/25 bg-[#eef3ec] p-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#4b6340]">Outside these cities?</p>
+              <p class="mt-1 text-sm text-[#2e3e33]">
+                We frequently travel for crane removals across Cobb, Cherokee, Fulton, and Paulding counties. Call <a href="tel:+14043196375" class="font-bold text-[#6e4423] underline">(404) 319-6375</a> to confirm dispatch.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Leaflet.js Radius Map -->
+          <div class="flex flex-col overflow-hidden rounded-2xl border border-[#d5ccbc] bg-[#faf8f4] p-2.5 shadow-md lg:col-span-7">
+            <div
+              id="service-area-map"
+              aria-label="Interactive service radius map centered on Marietta, GA covering Atlanta, Powder Springs, Dallas, Acworth, Hiram, Mableton, Sandy Springs, Sandy Plains, and Woodstock"
+              class="relative z-10 h-80 w-full rounded-xl sm:h-[430px]"
+            ></div>
+            <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-2 py-1 text-xs text-[#4e5f53]">
+              <span class="flex items-center gap-2 font-semibold text-[#142e21]">
+                <span class="inline-block h-3 w-3 rounded-full border border-[#1b3b2b] bg-[#22c55e]/40" aria-hidden="true"></span>
+                Active Dispatch Radius Centered on Marietta, GA
+              </span>
+              <span>Drag or zoom map to inspect coverage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardcoded Static Client Testimonials Section ("What Our Clients Say") -->
+    <section id="testimonials" class="bg-[#faf8f4] py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="inline-block rounded-full bg-[#eef3ec] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#4b6340]">
+            Verified Google Reviews &bull; 4.7 ★ Rating (95+ Reviews)
+          </span>
+          <h2 class="mt-3 font-serif text-3xl font-bold text-[#142e21] sm:text-4xl">
+            What Our Clients Say
+          </h2>
+          <p class="mt-2 text-base text-[#4e5f53]">
+            Read real stories from homeowners across Marietta, Sandy Plains, Powder Springs, Acworth, and Woodstock who trusted Leo's Landscape Tree Service with their homes and yards.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Review 1 -->
+          <article class="flex flex-col justify-between rounded-2xl border border-[#e5dfd3] bg-white p-6 shadow-xs">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-base tracking-wide text-[#d99b26]" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="rounded-full bg-[#eef3ec] px-2.5 py-1 text-[11px] font-bold text-[#4b6340]">Storm Cleanup</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-[#2e3e33]">
+                "One of my next door neighbors tree limbs fell on my roof. He had Leo’s crew come out to clean it up and I had Leo do some more work for me."
+              </p>
+            </div>
+            <footer class="mt-5 border-t border-[#e5dfd3] pt-3.5 text-xs">
+              <p class="font-bold text-[#142e21]">Ray Altman</p>
+              <p class="text-[#5b6b5f]">Marietta, GA &bull; Google Review</p>
+            </footer>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="flex flex-col justify-between rounded-2xl border border-[#e5dfd3] bg-white p-6 shadow-xs">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-base tracking-wide text-[#d99b26]" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="rounded-full bg-[#eef3ec] px-2.5 py-1 text-[11px] font-bold text-[#4b6340]">Emergency Dispatch</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-[#2e3e33]">
+                "Two weeks after the first job I had a pine tree fall across my yard. I called Leo and they arrived first thing the next morning, cut down an additional tree and had everything removed in a couple of hours. They are outstanding."
+              </p>
+            </div>
+            <footer class="mt-5 border-t border-[#e5dfd3] pt-3.5 text-xs">
+              <p class="font-bold text-[#142e21]">Ray Altman</p>
+              <p class="text-[#5b6b5f]">Marietta, GA &bull; Google Review</p>
+            </footer>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="flex flex-col justify-between rounded-2xl border border-[#e5dfd3] bg-white p-6 shadow-xs">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-base tracking-wide text-[#d99b26]" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="rounded-full bg-[#eef3ec] px-2.5 py-1 text-[11px] font-bold text-[#4b6340]">Lot Clearing</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-[#2e3e33]">
+                "We had them out an entire day to remove around 15 trees. Arrived right on time and stayed over time to ensure the job was done."
+              </p>
+            </div>
+            <footer class="mt-5 border-t border-[#e5dfd3] pt-3.5 text-xs">
+              <p class="font-bold text-[#142e21]">Emily Galione</p>
+              <p class="text-[#5b6b5f]">Marietta, GA &bull; Google Review</p>
+            </footer>
+          </article>
+
+          <!-- Review 4 -->
+          <article class="flex flex-col justify-between rounded-2xl border border-[#e5dfd3] bg-white p-6 shadow-xs">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-base tracking-wide text-[#d99b26]" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="rounded-full bg-[#eef3ec] px-2.5 py-1 text-[11px] font-bold text-[#4b6340]">Crown Pruning</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-[#2e3e33]">
+                "Fantastic experience with Leo’s tree service. We had them out an entire day to remove around 15 trees. Arrived right on time and stayed over time to ensure the job was done. They went above and beyond our expectations. Ended up pruning more trees and removing more than we thought possible in one day. Very proficient and safety minded group of people. Would recommend to anyone."
+              </p>
+            </div>
+            <footer class="mt-5 border-t border-[#e5dfd3] pt-3.5 text-xs">
+              <p class="font-bold text-[#142e21]">Emily Galione</p>
+              <p class="text-[#5b6b5f]">Marietta, GA &bull; Google Review</p>
+            </footer>
+          </article>
+
+          <!-- Review 5 -->
+          <article class="flex flex-col justify-between rounded-2xl border border-[#e5dfd3] bg-white p-6 shadow-xs md:col-span-2 lg:col-span-2">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-base tracking-wide text-[#d99b26]" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="rounded-full bg-[#eef3ec] px-2.5 py-1 text-[11px] font-bold text-[#4b6340]">Crane Removal</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-[#2e3e33]">
+                "Thank you for the great work. We had a dificult job and we found the best company with a crane. The trees were uphill from the house over metal edge lanscape and sprinklers system. After they completed the hard work there were no signs on the grass. The metal edge was not touched even if the heavy root grinder had to go over it. I highly recommend Leo's trees. The price was competitive and in our budget. Absolutely a job done well."
+              </p>
+            </div>
+            <footer class="mt-5 border-t border-[#e5dfd3] pt-3.5 text-xs">
+              <p class="font-bold text-[#142e21]">Elena L Wheeler</p>
+              <p class="text-[#5b6b5f]">Marietta, GA &bull; Google Review</p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marietta Local SEO FAQ Section -->
+    <section id="faq" class="border-t border-[#e5dfd3] bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="inline-block rounded-full bg-[#eef3ec] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#4b6340]">
+            Helpful Local Answers
+          </span>
+          <h2 class="mt-3 font-serif text-3xl font-bold text-[#142e21] sm:text-4xl">
+            Marietta &amp; Metro Atlanta Tree Service FAQ
+          </h2>
+        </div>
+
+        <div class="mt-10 space-y-3.5">
+          <details class="group rounded-2xl border border-[#e0d9cb] bg-[#faf8f4] p-5 shadow-xs" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-base font-bold text-[#142e21] sm:text-lg">
+              How quickly can you remove a storm-damaged tree in Marietta, GA?
+              <span class="text-xl font-bold text-[#6e4423] transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-[#46564b]">
+              We offer 24/7 emergency storm cleanup throughout Marietta, Atlanta, Powder Springs, Dallas, Acworth, Hiram, Mableton, Sandy Springs, Sandy Plains, and Woodstock. If a tree has fallen on your roof, carport, fence, or driveway, call <a href="tel:+14043196375" class="font-bold text-[#1b3b2b] underline">(404) 319-6375</a> right away for priority dispatch.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl border border-[#e0d9cb] bg-[#faf8f4] p-5 shadow-xs">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-base font-bold text-[#142e21] sm:text-lg">
+              Do you use your own crane for trees close to roofs and tight yards?
+              <span class="text-xl font-bold text-[#6e4423] transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-[#46564b]">
+              Yes. We operate our own Manitex crane truck along with Kenworth chip trucks and commercial wood chippers, allowing us to lift heavy tree sections safely over homes without damaging driveways, siding, or lawns.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl border border-[#e0d9cb] bg-[#faf8f4] p-5 shadow-xs">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-base font-bold text-[#142e21] sm:text-lg">
+              Do I need a permit to remove a tree in Marietta or Cobb County?
+              <span class="text-xl font-bold text-[#6e4423] transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-[#46564b]">
+              Tree ordinances vary depending on whether your property is inside City of Marietta, Atlanta, Sandy Springs, or Woodstock limits, governed by an HOA, or in unincorporated county areas. We walk you through local guidelines during your free estimate.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl border border-[#e0d9cb] bg-[#faf8f4] p-5 shadow-xs">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-base font-bold text-[#142e21] sm:text-lg">
+              Are your estimates free, and is debris hauling included?
+              <span class="text-xl font-bold text-[#6e4423] transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-[#46564b]">
+              Yes, on-site quotes across our entire service area are 100% free with zero obligation. Every standard estimate includes cutting, crane or rope rigging, chipping, timber haul-away, and final blower cleanup.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Call-to-Action Banner (./2.jpg) -->
+    <section class="relative overflow-hidden bg-[#1b3b2b] py-14 text-white">
+      <img
+        src="./2.jpg"
+        alt="Leo's Landscape Tree Service trucks and crane ready to serve Marietta, GA"
+        width="1440"
+        height="1350"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover opacity-20"
+      >
+      <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl font-bold sm:text-4xl">
+          Need Reliable Tree Care in Marietta or Metro Atlanta?
+        </h2>
+        <p class="mx-auto mt-3 max-w-2xl text-base text-[#dfeae0]">
+          Get a fast, honest estimate from Leo's Landscape Tree Service today. Crane-assisted tree removal, pruning, stump grinding, and 24/7 storm cleanup are one call away.
+        </p>
+        <div class="mt-7 flex flex-col justify-center gap-3.5 sm:flex-row">
+          <a
+            href="tel:+14043196375"
+            class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#8a562e] px-7 py-3.5 text-base font-bold text-white shadow-lg transition hover:bg-[#a46b3e]"
+          >
+            Call (404) 319-6375
+          </a>
+          <a
+            href="#quote"
+            class="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-white px-7 py-3.5 text-base font-bold text-[#142e21] shadow-lg transition hover:bg-[#eef3ec]"
+          >
+            Get a Free Quote
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Semantic Footer with Official Logo & Social Media Icons -->
+  <footer class="border-t border-[#d9d2c5] bg-[#142e21] py-10 text-[#d4dfd6]">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+      <div class="flex items-center gap-3.5">
+        <div class="h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-white shadow-xs">
+          <img
+            src="./favico.jpg"
+            alt="Leo's Landscape Tree Service Logo"
+            width="128"
+            height="96"
+            loading="lazy"
+            class="h-full w-full object-cover object-center"
+          >
+        </div>
+        <div>
+          <p class="font-serif text-lg font-bold text-white">Leo's Landscape Tree Service</p>
+          <p class="mt-0.5 text-sm">
+            Marietta, GA &bull; Serving Atlanta, Acworth, Dallas, Hiram, Mableton, Powder Springs, Sandy Springs, Sandy Plains &amp; Woodstock
+          </p>
+          <p class="mt-0.5 text-sm font-semibold text-[#b8d4a7]">
+            Call <a href="tel:+14043196375" class="underline hover:text-white">(404) 319-6375</a> &bull; 24/7 Emergency Dispatch
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-start gap-4 lg:items-end">
+        <nav aria-label="Footer Navigation" class="flex flex-wrap gap-5 text-sm font-medium">
+          <a href="#services" class="hover:text-white">Services</a>
+          <a href="#why-us" class="hover:text-white">Why Choose Us</a>
+          <a href="#service-area" class="hover:text-white">Service Area</a>
+          <a href="#testimonials" class="hover:text-white">What Our Clients Say</a>
+          <a href="#quote" class="hover:text-white">Free Quote</a>
+        </nav>
+
+        <!-- Footer Social Icons -->
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-[#a8bba9]">Follow Our Crew:</span>
+          <a
+            href="https://www.facebook.com/Leostree25/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow Leo's Landscape Tree Service on Facebook"
+            class="inline-flex h-10 items-center gap-2 rounded-xl border border-white/20 bg-[#1b3b2b] px-3.5 text-xs font-semibold text-white transition hover:bg-[#234b37]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5z" />
+            </svg>
+            <span>Facebook</span>
+          </a>
+          <a
+            href="https://www.instagram.com/leos_landscape_and_tree/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow Leo's Landscape Tree Service on Instagram"
+            class="inline-flex h-10 items-center gap-2 rounded-xl border border-white/20 bg-[#1b3b2b] px-3.5 text-xs font-semibold text-white transition hover:bg-[#234b37]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Vanilla JS Image Lightbox Modal -->
+  <div
+    id="lightbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/88 p-4 backdrop-blur-xs"
+  >
+    <button
+      type="button"
+      id="lightbox-close"
+      aria-label="Close enlarged image"
+      class="absolute right-4 top-4 inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-[#142e21] text-xl font-bold text-white shadow-lg transition hover:bg-[#6e4423]"
+    >
+      X
+    </button>
+    <div class="relative flex max-h-[90vh] max-w-5xl flex-col items-center">
+      <img
+        id="lightbox-img"
+        src="./4.jpg"
+        alt="Enlarged Leo's Landscape Tree Service field photo"
+        class="max-h-[80vh] w-auto rounded-xl border border-white/20 object-contain shadow-2xl"
+      >
+      <p id="lightbox-caption" class="mt-3 text-center text-sm font-medium text-[#e6ece7]"></p>
+    </div>
+  </div>
+
+  <!-- Fixed On-Screen "Call (404) 319-6375" Floating Button (Desktop) -->
+  <div class="fixed bottom-5 right-5 z-50 hidden md:block" role="region" aria-label="Quick Call Action">
+    <a
+      href="tel:+14043196375"
+      class="inline-flex min-h-[52px] items-center gap-2.5 rounded-full border border-[#d9d2c5]/40 bg-[#6e4423] px-5 py-3 text-sm font-bold text-white shadow-2xl transition hover:bg-[#8a562e]"
+    >
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+      </svg>
+      <span>Call (404) 319-6375</span>
+    </a>
+  </div>
+
+  <!-- Fixed Mobile Sticky Bottom Bar with "Call (404) 319-6375" -->
+  <div
+    class="fixed inset-x-0 bottom-0 z-50 border-t border-[#d9d2c5] bg-white/95 p-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.14)] backdrop-blur-md md:hidden"
+    role="region"
+    aria-label="Mobile Quick Contact"
+  >
+    <div class="grid grid-cols-5 gap-2">
+      <a
+        href="tel:+14043196375"
+        class="col-span-3 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#6e4423] px-3 py-2.5 text-sm font-bold text-white shadow-sm active:scale-[0.99]"
+      >
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+        </svg>
+        <span>Call (404) 319-6375</span>
+      </a>
+      <a
+        href="#quote"
+        class="col-span-2 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#1b3b2b] px-3 py-2.5 text-sm font-bold text-white shadow-sm active:scale-[0.99]"
+      >
+        Free Quote
+      </a>
+    </div>
+  </div>
+
+  <!-- Leaflet.js CDN Script (No API Key Required) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Vanilla JS: Mobile Drawer, Image Lightbox, Service Area Radius Map, and /api/lead Form -->
+  <script>
+    (() => {
+      // =========================================================================
+      // 1. MOBILE NAVIGATION DRAWER
+      // =========================================================================
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+          mobileNav.classList.toggle('hidden', isOpen);
+        });
+
+        mobileNav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            menuBtn.setAttribute('aria-expanded', 'false');
+            mobileNav.classList.add('hidden');
+          });
+        });
+      }
+
+      // =========================================================================
+      // 2. VANILLA JS IMAGE LIGHTBOX / POPUP
+      // =========================================================================
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+      let lastFocusedTrigger = null;
+
+      const openLightbox = (src, alt, caption, triggerEl) => {
+        if (!lightboxModal || !lightboxImg) return;
+        lastFocusedTrigger = triggerEl || null;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || caption || 'Leo\'s Landscape Tree Service photo';
+        if (lightboxCaption) {
+          lightboxCaption.textContent = caption || '';
+        }
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (lightboxClose) lightboxClose.focus();
+      };
+
+      const closeLightbox = () => {
+        if (!lightboxModal) return;
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+          lastFocusedTrigger.focus();
+        }
+      };
+
+      document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const src = trigger.getAttribute('data-lightbox-src');
+          const caption = trigger.getAttribute('data-lightbox-caption');
+          const imgInside = trigger.querySelector('img');
+          const alt = imgInside ? imgInside.getAttribute('alt') : caption;
+          openLightbox(src, alt, caption, trigger);
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+      }
+
+      if (lightboxModal) {
+        lightboxModal.addEventListener('click', (event) => {
+          if (event.target === lightboxModal) {
+            closeLightbox();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
+          closeLightbox();
+        }
+      });
+
+      // =========================================================================
+      // 3. INTERACTIVE LEAFLET.JS SERVICE AREA MAP (MARIETTA, GA RADIUS)
+      // =========================================================================
+      const mapContainer = document.getElementById('service-area-map');
+      if (mapContainer && typeof L !== 'undefined') {
+        // EDIT CENTER COORDINATES HERE: [latitude, longitude] (Currently Marietta, GA)
+        const SERVICE_CENTER_COORDS = [33.9526, -84.5499];
+
+        // EDIT CIRCLE RADIUS HERE: value in meters (e.g., 30000 = ~18.6 miles covering Metro Atlanta & Cobb/Cherokee)
+        const SERVICE_RADIUS_METERS = 30000;
+
+        const map = L.map('service-area-map', {
+          scrollWheelZoom: false
+        }).setView(SERVICE_CENTER_COORDS, 10);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 18
+        }).addTo(map);
+
+        // Transparent green service coverage radius circle
+        const serviceCircle = L.circle(SERVICE_CENTER_COORDS, {
+          color: '#1b3b2b',
+          weight: 2,
+          opacity: 0.85,
+          fillColor: '#22c55e',
+          fillOpacity: 0.22,
+          radius: SERVICE_RADIUS_METERS
+        }).addTo(map);
+
+        // Center headquarters pin for Marietta, GA
+        L.marker(SERVICE_CENTER_COORDS)
+          .addTo(map)
+          .bindPopup(
+            '<strong>Leo\'s Landscape Tree Service</strong><br>Marietta, GA HQ &bull; (404) 319-6375'
+          )
+          .openPopup();
+
+        // City pins across the active service area
+        const serviceCities = [
+          { name: 'Atlanta, GA', coords: [33.7490, -84.3880] },
+          { name: 'Powder Springs, GA', coords: [33.8595, -84.6838] },
+          { name: 'Dallas, GA', coords: [33.9237, -84.8408] },
+          { name: 'Acworth, GA', coords: [34.0660, -84.6769] },
+          { name: 'Hiram, GA', coords: [33.8751, -84.7616] },
+          { name: 'Mableton, GA', coords: [33.8187, -84.5824] },
+          { name: 'Sandy Springs, GA', coords: [33.9304, -84.3733] },
+          { name: 'Sandy Plains, GA', coords: [34.0080, -84.4960] },
+          { name: 'Woodstock, GA', coords: [34.1015, -84.5194] }
+        ];
+
+        serviceCities.forEach((city) => {
+          L.circleMarker(city.coords, {
+            radius: 5,
+            color: '#142e21',
+            weight: 1.5,
+            fillColor: '#6e4423',
+            fillOpacity: 0.9
+          })
+            .addTo(map)
+            .bindTooltip(city.name, { direction: 'top' });
+        });
+
+        map.fitBounds(serviceCircle.getBounds(), { padding: [18, 18] });
+      }
+
+      // =========================================================================
+      // 4. LEAD FORM SUBMISSION VIA VANILLA JS FETCH API -> POST /api/lead
+      // =========================================================================
+      const form = document.getElementById('lead-form');
+      const successBox = document.getElementById('lead-success');
+      const errorBanner = document.getElementById('lead-error');
+      const submitBtn = document.getElementById('lead-submit-btn');
+      const btnLabel = document.getElementById('lead-btn-label');
+
+      if (!form) return;
+
+      const fields = [
+        {
+          el: document.getElementById('lead-name'),
+          errEl: document.getElementById('lead-name-error'),
+          validate: (val) => val.trim().length >= 2,
+          message: 'Please enter your name.'
+        },
+        {
+          el: document.getElementById('lead-phone'),
+          errEl: document.getElementById('lead-phone-error'),
+          validate: (val) => val.replace(/\D/g, '').length >= 7,
+          message: 'Please enter a valid phone number.'
+        },
+        {
+          el: document.getElementById('lead-service'),
+          errEl: document.getElementById('lead-service-error'),
+          validate: (val) => val.trim().length > 0,
+          message: 'Please select a tree service.'
+        },
+        {
+          el: document.getElementById('lead-message'),
+          errEl: document.getElementById('lead-message-error'),
+          validate: (val) => val.trim().length >= 4,
+          message: 'Please add a short note about your trees or yard.'
+        }
+      ];
+
+      const setFieldError = (field, message) => {
+        if (!field.el || !field.errEl) return;
+        if (message) {
+          field.el.setAttribute('aria-invalid', 'true');
+          field.errEl.textContent = message;
+          field.errEl.classList.remove('hidden');
+        } else {
+          field.el.removeAttribute('aria-invalid');
+          field.errEl.textContent = '';
+          field.errEl.classList.add('hidden');
+        }
+      };
+
+      fields.forEach((field) => {
+        if (!field.el) return;
+        let touched = false;
+
+        field.el.addEventListener('input', () => {
+          if (field.validate(field.el.value)) {
+            setFieldError(field, '');
+          }
+          if (errorBanner) {
+            errorBanner.classList.add('hidden');
+            errorBanner.textContent = '';
+          }
+        });
+
+        field.el.addEventListener('change', () => {
+          if (field.validate(field.el.value)) {
+            setFieldError(field, '');
+          }
+        });
+
+        field.el.addEventListener('blur', () => {
+          touched = true;
+          if (touched && !field.validate(field.el.value)) {
+            setFieldError(field, field.message);
+          }
+        });
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        if (errorBanner) {
+          errorBanner.classList.add('hidden');
+          errorBanner.textContent = '';
+        }
+
+        let firstInvalid = null;
+        fields.forEach((field) => {
+          if (!field.el) return;
+          if (!field.validate(field.el.value)) {
+            setFieldError(field, field.message);
+            if (!firstInvalid) firstInvalid = field.el;
+          } else {
+            setFieldError(field, '');
+          }
+        });
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const payload = {
+          name: document.getElementById('lead-name').value.trim(),
+          phone: document.getElementById('lead-phone').value.trim(),
+          service: document.getElementById('lead-service').value,
+          message: document.getElementById('lead-message').value.trim()
+        };
+
+        submitBtn.disabled = true;
+        btnLabel.textContent = 'Sending Request...';
+
+        try {
+          const response = await fetch('/api/lead', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
+          }
+
+          form.classList.add('hidden');
+          if (successBox) {
+            successBox.classList.remove('hidden');
+            successBox.focus();
+          }
+        } catch (err) {
+          if (errorBanner) {
+            errorBanner.textContent =
+              'Unable to send right now. Please try again or call (404) 319-6375 for immediate help.';
+            errorBanner.classList.remove('hidden');
+          }
+          submitBtn.disabled = false;
+          btnLabel.textContent = 'Request My Free Quote';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+```

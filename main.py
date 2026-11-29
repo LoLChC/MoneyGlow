@@ -1,0 +1,640 @@
+"""
+===============================================================================
+requirements.txt:
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+Kurulum ve Çalıştırma:
+1. Bağımlılıkları yükleyin:
+   pip install fastapi "uvicorn[standard]" python-multipart
+
+2. Geliştirme / Demo Modunda Çalıştırma:
+   uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+3. Production (Render vb.) Çalıştırma:
+   uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1
+===============================================================================
+"""
+
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+from email.message import EmailMessage
+import hmac
+import html
+import ipaddress
+import logging
+import os
+from pathlib import Path
+import re
+import smtplib
+import sqlite3
+
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from pydantic import BaseModel, Field
+import uvicorn
+
+# =============================================================================
+# HİBRİT ÇALIŞMA MODU AYARI (KRİTİK)
+# - None          -> Demo Modu (Çoklu-Subdomain): Host header'ından tenant okunur.
+#                    Örn: cleantexas.chcroot.com -> templates/cleantexas/index.html
+# - "cleantexas"  -> Teslimat / Production Modu (Tek-Müşteri): Host KESİNLİKLE
+#                    kontrol edilmez, doğrudan templates/cleantexas/index.html çalışır.
+# =============================================================================
+ACTIVE_TENANT: str | None = None
+
+# =============================================================================
+# ANLIK E-POSTA BİLDİRİMİ (SMTP) VE İŞLETME E-POSTA HARİTASI
+# =============================================================================
+SMTP_SERVER: str = os.environ.get("SMTP_SERVER", "smtp.gmail.com")
+SMTP_PORT: int = int(os.environ.get("SMTP_PORT", "587"))
+SMTP_USER: str = os.environ.get("SMTP_USER", "ornek@gmail.com")
+SMTP_PASS: str = os.environ.get("SMTP_PASS", "uygulama_sifresi")
+
+TENANT_EMAILS: dict[str, str] = {
+    "leostreeservice": "musteri@gmail.com",
+}
+
+ADMIN_ACCESS_TOKEN: str = "chc2026"
+logger = logging.getLogger("lead_backend")
+
+# =============================================================================
+# DİZİN VE VERİTABANI SABİTLERİ
+# =============================================================================
+BASE_DIR = Path(__file__).resolve().parent
+TEMPLATES_DIR = (BASE_DIR / "templates").resolve()
+DB_PATH = BASE_DIR / "leads.db"
+
+TENANT_NAME_PATTERN = re.compile(r"^[a-zA-Z0-9_-]+$")
+SQLITE_TIMEOUT_SECONDS = 15.0
+
+
+# =============================================================================
+# VERİTABANI YARDIMCILARI (Standart sqlite3 - Sıfır ORM)
+# =============================================================================
+def get_db_connection() -> sqlite3.Connection:
+    """SQLite veritabanı bağlantısı döndürür."""
+    conn = sqlite3.connect(DB_PATH, timeout=SQLITE_TIMEOUT_SECONDS)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA synchronous=NORMAL;")
+    return conn
+
+
+def init_db() -> None:
+    """Veritabanı dosyasını ve leads tablosunu oluşturur."""
+    with get_db_connection() as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS leads (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                tenant_adi TEXT NOT NULL,
+                isim TEXT NOT NULL,
+                telefon TEXT NOT NULL,
+                hizmet TEXT NOT NULL DEFAULT '',
+                mesaj TEXT NOT NULL DEFAULT '',
+                olusturulma_tarihi TEXT NOT NULL
+            );
+            """
+        )
+        conn.execute(
+            """
+            CREATE INDEX IF NOT EXISTS idx_leads_tenant_adi
+            ON leads (tenant_adi);
+            """
+        )
+        conn.commit()
+
+
+# =============================================================================
+# UYGULAMA YAŞAM DÖNGÜSÜ (LIFESPAN)
+# =============================================================================
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Uygulama başlangıcında klasör ve veritabanı hazırlıklarını yapar."""
+    TEMPLATES_DIR.mkdir(parents=True, exist_ok=True)
+    init_db()
+    yield
+
+
+app = FastAPI(
+    title="Hibrit Multi-Tenant Yerel İşletme Backend",
+    version="1.0.0",
+    lifespan=lifespan,
+    docs_url=None if ACTIVE_TENANT is not None else "/docs",
+    redoc_url=None if ACTIVE_TENANT is not None else "/redoc",
+)
+
+# Tüm originlere izin veren CORS yapılandırması
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# =============================================================================
+# TENANT ÇÖZÜMLEME VE GÜVENLİK YARDIMCILARI
+# =============================================================================
+def _is_ip_address(hostname: str) -> bool:
+    """Verilen host değerinin IPv4/IPv6 adresi olup olmadığını kontrol eder."""
+    cleaned = hostname.strip("[]")
+    try:
+        ipaddress.ip_address(cleaned)
+        return True
+    except ValueError:
+        return False
+
+
+def _validate_tenant_name(tenant: str) -> str:
+    """Tenant adını path traversal ve geçersiz karakterlere karşı doğrular."""
+    candidate = tenant.strip().lower()
+    if not candidate or not TENANT_NAME_PATTERN.fullmatch(candidate):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Geçersiz işletme (tenant) adı.",
+        )
+
+    tenant_dir = (TEMPLATES_DIR / candidate).resolve()
+    if not tenant_dir.is_relative_to(TEMPLATES_DIR):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Geçersiz tenant dizini.",
+        )
+
+    return candidate
+
+
+def resolve_tenant(request: Request) -> str:
+    """
+    Aktif tenant'ı belirler:
+    - ACTIVE_TENANT bir string ise (Teslimat Modu): Host'a bakmadan doğrudan onu döndürür.
+    - ACTIVE_TENANT None ise (Demo Modu): Host header'ından subdomain'i çıkarır.
+    """
+    if ACTIVE_TENANT is not None:
+        return _validate_tenant_name(ACTIVE_TENANT)
+
+    raw_host = request.headers.get("host", "").strip().lower()
+    if not raw_host:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Host header bulunamadı.",
+        )
+
+    # Port numarasını temizle (IPv6 ve IPv4:port uyumlu)
+    if raw_host.startswith("["):
+        hostname = raw_host.split("]", 1)[0] + "]"
+    else:
+        hostname = raw_host.split(":", 1)[0]
+
+    if not hostname or hostname == "localhost" or _is_ip_address(hostname):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Demo modunda geçerli bir subdomain (örn. cleantexas.chcroot.com) gereklidir.",
+        )
+
+    parts = [part for part in hostname.split(".") if part]
+
+    # Başta 'www.' varsa ve geride en az bir subdomain+domain kalıyorsa atla
+    if len(parts) >= 3 and parts[0] == "www":
+        parts = parts[1:]
+
+    # Yerel geliştirme (cleantexas.localhost -> 2 parça) veya canlı domain (cleantexas.chcroot.com -> 3+ parça)
+    is_local_subdomain = len(parts) == 2 and parts[1] == "localhost"
+    is_public_subdomain = len(parts) >= 3
+
+    if not (is_local_subdomain or is_public_subdomain):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Subdomain tespit edilemedi.",
+        )
+
+    return _validate_tenant_name(parts[0])
+
+
+def get_tenant_dir(tenant: str) -> Path:
+    """Doğrulanmış tenant klasörünün mutlak yolunu döndürür."""
+    tenant_dir = (TEMPLATES_DIR / tenant).resolve()
+    if not tenant_dir.is_relative_to(TEMPLATES_DIR) or not tenant_dir.is_dir():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="İşletme şablonu bulunamadı.",
+        )
+    return tenant_dir
+
+
+def resolve_safe_tenant_file(tenant_dir: Path, relative_path: str) -> Path | None:
+    """
+    Tenant klasörü içindeki bir dosyayı Path Traversal ve gizli dosya erişimine
+    karşı koruyarak güvenli şekilde çözümler.
+    """
+    cleaned = relative_path.lstrip("/").replace("\\", "/")
+    if not cleaned:
+        return None
+
+    # Gizli dosya/klasör erişimini engelle (.env, .git vb.)
+    path_parts = [part for part in cleaned.split("/") if part]
+    if any(part.startswith(".") or part in {"..", "."} for part in path_parts):
+        return None
+
+    candidate = (tenant_dir / cleaned).resolve()
+    if not candidate.is_relative_to(tenant_dir) or not candidate.is_file():
+        return None
+
+    return candidate
+
+
+def _serve_tenant_index(request: Request) -> FileResponse:
+    """Aktif tenant'ın index.html dosyasını döndürür."""
+    tenant = resolve_tenant(request)
+    tenant_dir = get_tenant_dir(tenant)
+    index_file = resolve_safe_tenant_file(tenant_dir, "index.html")
+    if index_file is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="index.html bulunamadı.",
+        )
+    return FileResponse(index_file, media_type="text/html; charset=utf-8")
+
+
+# =============================================================================
+# PING / SAĞLIK KONTROLÜ ENDPOINT'İ (Render Uyanık Tutma)
+# =============================================================================
+@app.api_route("/ping", methods=["GET", "HEAD"], include_in_schema=False)
+async def ping() -> JSONResponse:
+    """Render ve uptime servisleri için hafif sağlık kontrolü."""
+    return JSONResponse(
+        content={
+            "status": "ok",
+            "mode": "production" if ACTIVE_TENANT is not None else "demo",
+        }
+    )
+
+
+# =============================================================================
+# ARKA PLAN E-POSTA GÖNDERİMİ & LEAD TOPLAMA API ENDPOINT'İ
+# =============================================================================
+def send_lead_email_task(
+    recipient_email: str,
+    tenant: str,
+    lead_id: int | None,
+    isim: str,
+    telefon: str,
+    hizmet: str,
+    mesaj: str,
+    olusturulma_tarihi: str,
+) -> None:
+    """Yeni müşteri talebini arka planda SMTP üzerinden ilgili işletmeye e-posta olarak gönderir."""
+    msg = EmailMessage()
+    msg["Subject"] = f"Yeni Müşteri Talebi - {tenant} (#{lead_id})"
+    msg["From"] = SMTP_USER
+    msg["To"] = recipient_email
+
+    body_lines = [
+        "Yeni Müşteri Talebi Alındı",
+        "==========================================",
+        f"Talep No      : #{lead_id}",
+        f"İşletme       : {tenant}",
+        f"Müşteri Adı   : {isim}",
+        f"Telefon       : {telefon}",
+        f"Hizmet        : {hizmet or 'Belirtilmedi'}",
+        f"Tarih (UTC)   : {olusturulma_tarihi}",
+        "------------------------------------------",
+        "Mesaj:",
+        mesaj or "(Mesaj girilmedi)",
+        "==========================================",
+    ]
+    msg.set_content("\n".join(body_lines))
+
+    try:
+        if SMTP_PORT == 465:
+            with smtplib.SMTP_SSL(SMTP_SERVER, SMTP_PORT, timeout=15) as server:
+                server.login(SMTP_USER, SMTP_PASS)
+                server.send_message(msg)
+        else:
+            with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=15) as server:
+                server.ehlo()
+                server.starttls()
+                server.ehlo()
+                server.login(SMTP_USER, SMTP_PASS)
+                server.send_message(msg)
+    except Exception as exc:
+        logger.warning("Lead e-postası gönderilemedi (%s): %s", tenant, exc)
+
+
+class LeadPayload(BaseModel):
+    """Frontend'den raw JSON olarak gelen müşteri teklif formu şeması."""
+
+    name: str = Field(..., min_length=1)
+    phone: str = Field(..., min_length=1)
+    service: str = Field(default="")
+    message: str = Field(default="")
+
+
+@app.post("/api/lead", status_code=status.HTTP_201_CREATED)
+async def create_lead(
+    payload: LeadPayload,
+    request: Request,
+    background_tasks: BackgroundTasks,
+) -> JSONResponse:
+    """
+    Müşteri formundan JSON olarak gelen (name, phone, service, message) bilgilerini
+    Host header'ından veya ACTIVE_TENANT'tan çözümlenen tenant bilgisiyle leads.db içerisine kaydeder
+    ve tanımlıysa arka planda e-posta bildirimi tetikler.
+    """
+    tenant = resolve_tenant(request)
+
+    isim = payload.name.strip()
+    telefon = payload.phone.strip()
+    hizmet = payload.service.strip()
+    mesaj = payload.message.strip()
+
+    if not isim:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="'name' alanı zorunludur.",
+        )
+    if not telefon:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="'phone' alanı zorunludur.",
+        )
+
+    olusturulma_tarihi = datetime.now(timezone.utc).isoformat()
+
+    try:
+        with get_db_connection() as conn:
+            cursor = conn.execute(
+                """
+                INSERT INTO leads (tenant_adi, isim, telefon, hizmet, mesaj, olusturulma_tarihi)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (tenant, isim, telefon, hizmet, mesaj, olusturulma_tarihi),
+            )
+            conn.commit()
+            lead_id = cursor.lastrowid
+    except sqlite3.Error as exc:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Lead veritabanına kaydedilemedi.",
+        ) from exc
+
+    recipient_email = TENANT_EMAILS.get(tenant)
+    if recipient_email:
+        background_tasks.add_task(
+            send_lead_email_task,
+            recipient_email=recipient_email,
+            tenant=tenant,
+            lead_id=lead_id,
+            isim=isim,
+            telefon=telefon,
+            hizmet=hizmet,
+            mesaj=mesaj,
+            olusturulma_tarihi=olusturulma_tarihi,
+        )
+
+    return JSONResponse(
+        status_code=status.HTTP_201_CREATED,
+        content={
+            "success": True,
+            "message": "Talebiniz başarıyla alındı.",
+            "lead_id": lead_id,
+            "tenant_adi": tenant,
+        },
+    )
+
+
+# =============================================================================
+# GİZLİ ADMIN DASHBOARD ENDPOINT'İ (/admin/leads?token=...)
+# =============================================================================
+@app.get("/admin/leads", response_class=HTMLResponse, include_in_schema=False)
+async def admin_leads_dashboard(request: Request, token: str = "") -> HTMLResponse:
+    """
+    Gizli token doğrulaması sonrası aktif tenant'a ait müşteri taleplerini
+    Tailwind CSS ile biçimlendirilmiş şık bir HTML tablosu olarak döndürür.
+    """
+    if not token or not hmac.compare_digest(token, ADMIN_ACCESS_TOKEN):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Erişim reddedildi: Geçersiz veya eksik token.",
+        )
+
+    tenant = resolve_tenant(request)
+
+    try:
+        with get_db_connection() as conn:
+            rows = conn.execute(
+                """
+                SELECT id, tenant_adi, isim, telefon, hizmet, mesaj, olusturulma_tarihi
+                FROM leads
+                WHERE tenant_adi = ?
+                ORDER BY id DESC
+                """,
+                (tenant,),
+            ).fetchall()
+    except sqlite3.Error as exc:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Talepler veritabanından okunamadı.",
+        ) from exc
+
+    safe_tenant = html.escape(tenant)
+    total_leads = len(rows)
+
+    if rows:
+        desktop_rows_html = []
+        mobile_cards_html = []
+        for row in rows:
+            lead_id = html.escape(str(row["id"]))
+            isim = html.escape(row["isim"] or "")
+            telefon = html.escape(row["telefon"] or "")
+            tel_href = html.escape(re.sub(r"[^0-9+]", "", row["telefon"] or ""))
+            hizmet = html.escape(row["hizmet"] or "Belirtilmedi")
+            mesaj = html.escape(row["mesaj"] or "-")
+            tarih = html.escape((row["olusturulma_tarihi"] or "")[:19].replace("T", " "))
+
+            desktop_rows_html.append(
+                f"""
+                <tr class="border-b border-slate-100 hover:bg-emerald-50/40 transition-colors">
+                  <td class="px-4 py-3.5 text-xs font-mono font-semibold text-slate-500">#{lead_id}</td>
+                  <td class="px-4 py-3.5 font-semibold text-slate-900">{isim}</td>
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <a href="tel:{tel_href}" class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">
+                      {telefon}
+                    </a>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-block rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">{hizmet}</span>
+                  </td>
+                  <td class="px-4 py-3.5 max-w-md text-sm text-slate-600">{mesaj}</td>
+                  <td class="px-4 py-3.5 whitespace-nowrap text-xs font-mono text-slate-500">{tarih} UTC</td>
+                </tr>
+                """
+            )
+
+            mobile_cards_html.append(
+                f"""
+                <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+                  <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                    <span class="font-semibold text-slate-900">{isim}</span>
+                    <span class="text-xs font-mono font-semibold text-slate-400">#{lead_id}</span>
+                  </div>
+                  <div class="mt-3 space-y-2 text-sm">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-medium text-slate-500">Telefon</span>
+                      <a href="tel:{tel_href}" class="font-semibold text-emerald-700 underline">{telefon}</a>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-medium text-slate-500">Hizmet</span>
+                      <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">{hizmet}</span>
+                    </div>
+                    <div class="pt-1">
+                      <span class="block text-xs font-medium text-slate-500">Mesaj</span>
+                      <p class="mt-1 rounded-xl bg-slate-50 p-2.5 text-xs leading-relaxed text-slate-700">{mesaj}</p>
+                    </div>
+                    <div class="pt-1 text-right text-[11px] font-mono text-slate-400">{tarih} UTC</div>
+                  </div>
+                </div>
+                """
+            )
+
+        rows_markup = "".join(desktop_rows_html)
+        cards_markup = "".join(mobile_cards_html)
+        content_markup = f"""
+        <div class="hidden md:block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="px-4 py-3.5">ID</th>
+                  <th class="px-4 py-3.5">Müşteri</th>
+                  <th class="px-4 py-3.5">Telefon</th>
+                  <th class="px-4 py-3.5">Hizmet</th>
+                  <th class="px-4 py-3.5">Mesaj</th>
+                  <th class="px-4 py-3.5">Tarih</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows_markup}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="space-y-3 md:hidden">
+          {cards_markup}
+        </div>
+        """
+    else:
+        content_markup = """
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-xs">
+          <p class="text-base font-semibold text-slate-700">Henüz kayıtlı müşteri talebi yok.</p>
+          <p class="mt-1 text-sm text-slate-500">Web sitenizdeki teklif formu doldurulduğunda talepler burada anında listelenecektir.</p>
+        </div>
+        """
+
+    html_content = f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Müşteri Talepleri | {safe_tenant}</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
+  <header class="border-b border-slate-200 bg-emerald-950 text-white shadow-sm">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
+      <div>
+        <span class="inline-block rounded-full bg-emerald-800/80 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-200">
+          Admin Lead Paneli
+        </span>
+        <h1 class="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+          {safe_tenant} &mdash; Gelen Müşteri Talepleri
+        </h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="rounded-xl border border-emerald-800 bg-emerald-900/70 px-4 py-2 text-right">
+          <span class="block text-[11px] uppercase tracking-wider text-emerald-300">Toplam Talep</span>
+          <span class="text-lg font-bold text-white">{total_leads}</span>
+        </div>
+        <a href="/" class="rounded-xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20">
+          Siteye Dön
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    {content_markup}
+  </main>
+</body>
+</html>"""
+
+    return HTMLResponse(content=html_content, status_code=status.HTTP_200_OK)
+
+
+# =============================================================================
+# ANA SAYFA VE DİNAMİK STATİK DOSYA SUNUMU
+# =============================================================================
+@app.get("/", include_in_schema=False)
+@app.get("/index.html", include_in_schema=False)
+async def serve_index(request: Request) -> FileResponse:
+    """Aktif tenant'ın ana sayfasını (index.html) döndürür."""
+    return _serve_tenant_index(request)
+
+
+@app.get("/static/{file_path:path}", include_in_schema=False)
+async def serve_tenant_static_prefix(request: Request, file_path: str) -> FileResponse:
+    """
+    /static/... yolundan istenen CSS, JS, görsel vb. dosyaları aktif tenant'ın
+    templates/<tenant>/static/... (yoksa templates/<tenant>/...) dizininden sunar.
+    """
+    tenant = resolve_tenant(request)
+    tenant_dir = get_tenant_dir(tenant)
+
+    target_file = resolve_safe_tenant_file(tenant_dir, f"static/{file_path}")
+    if target_file is None:
+        target_file = resolve_safe_tenant_file(tenant_dir, file_path)
+
+    if target_file is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Statik dosya bulunamadı.",
+        )
+
+    return FileResponse(target_file)
+
+
+@app.get("/{file_path:path}", include_in_schema=False)
+async def serve_tenant_asset(request: Request, file_path: str) -> FileResponse:
+    """
+    HTML içinde göreceli veya kök dizin üzerinden çağrılan tüm statik varlıkları
+    (style.css, css/main.css, js/app.js, images/logo.png, favicon.ico vb.)
+    aktif tenant'ın klasöründen dinamik olarak sunar.
+    """
+    # API yoluna yanlış HTTP metoduyla gelinirse statik dosya gibi davranma
+    if file_path == "api" or file_path.startswith("api/"):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Endpoint bulunamadı.",
+        )
+
+    tenant = resolve_tenant(request)
+    tenant_dir = get_tenant_dir(tenant)
+
+    target_file = resolve_safe_tenant_file(tenant_dir, file_path)
+    if target_file is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Dosya bulunamadı.",
+        )
+
+    return FileResponse(target_file)
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", "8000"))
+    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=False)
