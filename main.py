@@ -54,7 +54,7 @@ SMTP_USER: str = os.environ.get("SMTP_USER", "ornek@gmail.com")
 SMTP_PASS: str = os.environ.get("SMTP_PASS", "uygulama_sifresi")
 
 TENANT_EMAILS: dict[str, str] = {
-    "leostreeservice": "musteri@gmail.com",
+    "leostreeservice": "chcroot55@gmail.com",
 }
 
 ADMIN_ACCESS_TOKEN: str = "chc2026"
