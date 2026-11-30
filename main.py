@@ -62,7 +62,7 @@ ACTIVE_TENANT: str | None = None
 # HİBRİT E-POSTA MOTORU (RESEND API + SMTP FALLBACK) VE İŞLETME HARİTASI
 # =============================================================================
 RESEND_API_KEY: str = os.getenv("RESEND_API_KEY", "").strip()
-RESEND_FROM_EMAIL: str = os.getenv("RESEND_FROM_EMAIL", "onboarding@resend.dev").strip()
+RESEND_FROM_EMAIL: str = os.getenv("RESEND_FROM_EMAIL", "info@chcroot.com").strip()
 
 SMTP_SERVER: str = os.getenv("SMTP_SERVER", "smtp.gmail.com").strip()
 SMTP_PORT: int = int(os.getenv("SMTP_PORT", "587"))
@@ -460,8 +460,14 @@ def _send_via_resend(
     attachments: list[dict[str, Any]] | None,
 ) -> None:
     """Resend API üzerinden HTML şablonunu ve RAM'deki base64 eklentilerini gönderir."""
+    tenant_id = (tenant or ACTIVE_TENANT or "").strip().lower()
+    if tenant_id and TENANT_NAME_PATTERN.fullmatch(tenant_id):
+        from_email = f"{tenant_id}@chcroot.com"
+    else:
+        from_email = "info@chcroot.com"
+
     resend_payload: dict[str, Any] = {
-        "from": RESEND_FROM_EMAIL,
+        "from": from_email,
         "to": [recipient_email],
         "subject": "New Lead Received",
         "html": html_content,
