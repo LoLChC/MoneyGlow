@@ -32,6 +32,7 @@ import os
 from pathlib import Path
 import re
 import smtplib
+import time
 from typing import Any
 import urllib.error
 import urllib.request
@@ -45,6 +46,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 import psycopg2
 from psycopg2.extras import RealDictCursor
 from pydantic import BaseModel, Field
+from starlette.middleware.base import BaseHTTPMiddleware
 import uvicorn
 
 # =============================================================================
@@ -73,8 +75,11 @@ TENANT_EMAILS: dict[str, str] = {
 }
 
 ADMIN_ACCESS_TOKEN: str = "chc2026"
-BANNED_IPS: set[str] = {"93.123.109.247:0"}
 logger = logging.getLogger("lead_backend")
+
+# RAM-cached global sözlükler (Veritabanı yükü yaratmaz)
+ip_404_tracker: dict[str, list[float]] = {}
+banned_ips: dict[str, float] = {}
 
 # =============================================================================
 # DİZİN VE VERİTABANI SABİTLERİ (NeonDB / PostgreSQL)
@@ -159,17 +164,58 @@ app.add_middleware(
 )
 
 
-@app.middleware("http")
-async def ip_ban_middleware(request: Request, call_next):
-    """Yasaklı IP adreslerinden gelen tüm istekleri anında 403 Forbidden ile reddeder."""
-    client_host = request.client.host if request.client else ""
-    forwarded_for = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
-    if client_host in BANNED_IPS or (forwarded_for and forwarded_for in BANNED_IPS):
-        return JSONResponse(
-            status_code=status.HTTP_403_FORBIDDEN,
-            content={"detail": "Access denied: Your IP address is banned."},
-        )
-    return await call_next(request)
+class AutoBanMiddleware(BaseHTTPMiddleware):
+    """Aşırı 404 taraması yapan IP adreslerini RAM üzerinden geçici olarak banlar."""
+
+    async def dispatch(self, request: Request, call_next):
+        # Cloudflare arkasında gerçek istemci IP'sini al
+        cf_ip = request.headers.get("CF-Connecting-IP") or request.headers.get("X-Forwarded-For")
+        if cf_ip:
+            client_ip = cf_ip.split(",")[0].strip()
+        else:
+            client_ip = request.client.host if request.client else "unknown"
+
+        current_time = time.time()
+
+        # 1. Ban Kontrolü
+        if client_ip in banned_ips:
+            if current_time < banned_ips[client_ip]:
+                return JSONResponse(
+                    status_code=403,
+                    content={"detail": "IP address temporarily banned."},
+                )
+            else:
+                del banned_ips[client_ip]  # Ban süresi dolmuş, temizle
+
+        # 2. İsteği İşle
+        response = await call_next(request)
+
+        # 3. Sadece 404 Hatalarını Yakala
+        if response.status_code == 404:
+            if client_ip not in ip_404_tracker:
+                ip_404_tracker[client_ip] = []
+
+            # Mevcut zamanı ekle ve son 15 saniyeden eski olan kayıtları temizle
+            ip_404_tracker[client_ip].append(current_time)
+            ip_404_tracker[client_ip] = [
+                t for t in ip_404_tracker[client_ip] if current_time - t <= 15
+            ]
+
+            # Limit aşımı kontrolü
+            if len(ip_404_tracker[client_ip]) >= 50:
+                # 5 dakika (300 saniye) banla
+                banned_ips[client_ip] = current_time + 300
+                del ip_404_tracker[client_ip]  # Tracker'ı temizle ki RAM şişmesin
+
+                return JSONResponse(
+                    status_code=403,
+                    content={"detail": "IP banned for 5 minutes due to excessive 404 requests."},
+                )
+
+        return response
+
+
+app.add_middleware(AutoBanMiddleware)
 
 
 # =============================================================================
