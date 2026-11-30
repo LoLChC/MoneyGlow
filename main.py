@@ -19,21 +19,26 @@ Kurulum ve Çalıştırma:
 ===============================================================================
 """
 
+import base64
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from email.message import EmailMessage
 import hmac
 import html
-import ipaddress
+import ipaddress    
 import json
 import logging
 import os
 from pathlib import Path
 import re
 import smtplib
+from typing import Any
 import urllib.error
 import urllib.request
+from dotenv import load_dotenv
 
+load_dotenv(Path(__file__).resolve().parent / ".env")
+load_dotenv()
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
@@ -64,9 +69,11 @@ SMTP_PASS: str = os.getenv("SMTP_PASS", "").strip()
 
 TENANT_EMAILS: dict[str, str] = {
     "leostreeservice": "chcroot55@gmail.com",
+    "offdutyjunkremovalllc": "chcroot55@gmail.com",
 }
 
 ADMIN_ACCESS_TOKEN: str = "chc2026"
+BANNED_IPS: set[str] = {"192.168.1.100", "8.8.8.8"}
 logger = logging.getLogger("lead_backend")
 
 # =============================================================================
@@ -150,6 +157,19 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def ip_ban_middleware(request: Request, call_next):
+    """Yasaklı IP adreslerinden gelen tüm istekleri anında 403 Forbidden ile reddeder."""
+    client_host = request.client.host if request.client else ""
+    forwarded_for = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+    if client_host in BANNED_IPS or (forwarded_for and forwarded_for in BANNED_IPS):
+        return JSONResponse(
+            status_code=status.HTTP_403_FORBIDDEN,
+            content={"detail": "Access denied: Your IP address is banned."},
+        )
+    return await call_next(request)
 
 
 # =============================================================================
@@ -293,6 +313,144 @@ async def ping() -> JSONResponse:
 # =============================================================================
 # ARKA PLAN HİBRİT E-POSTA MOTORU & LEAD TOPLAMA API ENDPOINT'İ
 # =============================================================================
+def _build_lead_email_html(
+    tenant: str,
+    lead_id: int | None,
+    isim: str,
+    telefon: str,
+    hizmet: str,
+    adres: str,
+    mesaj: str,
+    olusturulma_tarihi: str,
+    attachment_count: int,
+) -> str:
+    """Mobil uyumlu, kurumsal İngilizce HTML lead bildirim şablonu oluşturur."""
+    safe_tenant = html.escape(tenant)
+    safe_lead_id = html.escape(str(lead_id if lead_id is not None else "N/A"))
+    safe_name = html.escape(isim or "Not provided")
+    safe_phone = html.escape(telefon or "Not provided")
+    safe_tel_href = html.escape(re.sub(r"[^0-9+]", "", telefon or ""))
+    safe_service = html.escape(hizmet or "Not specified")
+    safe_address = html.escape(adres or "Not provided")
+    safe_message = html.escape(mesaj or "No additional message provided.").replace("\n", "<br>")
+    safe_date = html.escape(olusturulma_tarihi)
+    photos_label = (
+        f"{attachment_count} photo{'s' if attachment_count != 1 else ''} attached"
+        if attachment_count > 0
+        else "No photos attached"
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Lead Received</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f1f5f9;padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background-color:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,0.08);border:1px solid #e2e8f0;">
+          <tr>
+            <td style="background-color:#0f172a;padding:26px 28px;border-bottom:4px solid #cc1c1c;">
+              <p style="margin:0 0 6px 0;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#94a3b8;">
+                {safe_tenant} &bull; Lead #{safe_lead_id}
+              </p>
+              <h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:800;color:#ffffff;">
+                New Lead Received
+              </h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:26px 28px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
+                <tr>
+                  <td style="padding:12px 0;border-bottom:1px solid #e2e8f0;width:130px;vertical-align:top;font-size:13px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.5px;">Name</td>
+                  <td style="padding:12px 0;border-bottom:1px solid #e2e8f0;font-size:15px;font-weight:600;color:#0f172a;">{safe_name}</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 0;border-bottom:1px solid #e2e8f0;width:130px;vertical-align:top;font-size:13px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.5px;">Phone</td>
+                  <td style="padding:12px 0;border-bottom:1px solid #e2e8f0;font-size:15px;font-weight:700;">
+                    <a href="tel:{safe_tel_href}" style="color:#cc1c1c;text-decoration:none;">{safe_phone}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 0;border-bottom:1px solid #e2e8f0;width:130px;vertical-align:top;font-size:13px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.5px;">Address</td>
+                  <td style="padding:12px 0;border-bottom:1px solid #e2e8f0;font-size:15px;color:#0f172a;">{safe_address}</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 0;border-bottom:1px solid #e2e8f0;width:130px;vertical-align:top;font-size:13px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.5px;">Service</td>
+                  <td style="padding:12px 0;border-bottom:1px solid #e2e8f0;font-size:15px;color:#0f172a;">{safe_service}</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 0;border-bottom:1px solid #e2e8f0;width:130px;vertical-align:top;font-size:13px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.5px;">Message</td>
+                  <td style="padding:12px 0;border-bottom:1px solid #e2e8f0;font-size:14px;line-height:1.6;color:#334155;">{safe_message}</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 0;width:130px;vertical-align:top;font-size:13px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.5px;">Photos</td>
+                  <td style="padding:12px 0;font-size:14px;font-weight:600;color:#0f172a;">{html.escape(photos_label)}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#f8fafc;padding:16px 28px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
+              Submitted at {safe_date} (UTC)
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>"""
+
+
+def _send_via_resend(
+    recipient_email: str,
+    tenant: str,
+    html_content: str,
+    attachments: list[dict[str, Any]] | None,
+) -> None:
+    """Resend API üzerinden HTML şablonunu ve RAM'deki base64 eklentilerini gönderir."""
+    resend_payload: dict[str, Any] = {
+        "from": RESEND_FROM_EMAIL,
+        "to": [recipient_email],
+        "subject": "New Lead Received",
+        "html": html_content,
+    }
+    if attachments:
+        encoded_attachments = [
+            {
+                "filename": f"photo_{i}.jpg",
+                "content": base64.b64encode(att["data"]).decode("utf-8"),
+            }
+            for i, att in enumerate(attachments, start=1)
+            if att.get("data")
+        ]
+        if encoded_attachments:
+            resend_payload["attachments"] = encoded_attachments
+
+    payload = json.dumps(resend_payload).encode("utf-8")
+
+    req = urllib.request.Request(
+        url="https://api.resend.com/emails",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {RESEND_API_KEY}",
+            "Content-Type": "application/json",
+            "User-Agent": "LeadEngine/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            resp.read()
+    except (urllib.error.HTTPError, urllib.error.URLError, Exception) as exc:
+        logger.warning("Resend API e-postası gönderilemedi (%s): %s", tenant, exc)
+
+
 def send_lead_email_task(
     recipient_email: str,
     tenant: str,
@@ -300,64 +458,58 @@ def send_lead_email_task(
     isim: str,
     telefon: str,
     hizmet: str,
+    adres: str,
     mesaj: str,
     olusturulma_tarihi: str,
+    attachments: list[dict[str, Any]] | None = None,
 ) -> None:
     """
-    Hibrit Mail Motoru:
-    1. RESEND_API_KEY tanımlıysa urllib.request + json ile Resend API üzerinden gönderir.
-    2. RESEND_API_KEY yoksa ve SMTP_USER tanımlıysa smtplib ile SMTP üzerinden gönderir.
+    Hibrit Mail Motoru (Öncelik SMTP -> Canlı Sunucu Resend):
+    1. SMTP_USER ve SMTP_PASS tanımlıysa EmailMessage + add_alternative(HTML) + add_attachment ile gönderir.
+    2. SMTP tanımlı değilse (veya başarısız olup RESEND_API_KEY varsa) Resend API üzerinden HTML + base64 eklerle gönderir.
     3. Hiçbiri tanımlı değilse sessizce pass geçer.
     """
-    form_verileri = "\n".join(
+    attachment_list = [att for att in (attachments or []) if att.get("data")]
+    html_content = _build_lead_email_html(
+        tenant=tenant,
+        lead_id=lead_id,
+        isim=isim,
+        telefon=telefon,
+        hizmet=hizmet,
+        adres=adres,
+        mesaj=mesaj,
+        olusturulma_tarihi=olusturulma_tarihi,
+        attachment_count=len(attachment_list),
+    )
+    plain_fallback = "\n".join(
         [
-            "Yeni Müşteri Talebi Alındı",
-            "==========================================",
-            f"Talep No      : #{lead_id}",
-            f"İşletme       : {tenant}",
-            f"Müşteri Adı   : {isim}",
-            f"Telefon       : {telefon}",
-            f"Hizmet        : {hizmet or 'Belirtilmedi'}",
-            f"Tarih (UTC)   : {olusturulma_tarihi}",
-            "------------------------------------------",
-            "Mesaj:",
-            mesaj or "(Mesaj girilmedi)",
-            "==========================================",
+            "New Lead Received",
+            f"Lead ID : #{lead_id}",
+            f"Tenant  : {tenant}",
+            f"Name    : {isim}",
+            f"Phone   : {telefon}",
+            f"Address : {adres or 'Not provided'}",
+            f"Service : {hizmet or 'Not specified'}",
+            f"Date    : {olusturulma_tarihi}",
+            f"Message : {mesaj or 'No message'}",
         ]
     )
 
-    if RESEND_API_KEY:
-        payload = json.dumps(
-            {
-                "from": RESEND_FROM_EMAIL,
-                "to": [recipient_email],
-                "subject": "Yeni Müşteri Talebi",
-                "text": form_verileri,
-            }
-        ).encode("utf-8")
-
-        req = urllib.request.Request(
-            url="https://api.resend.com/emails",
-            data=payload,
-            headers={
-                "Authorization": f"Bearer {RESEND_API_KEY}",
-                "Content-Type": "application/json",
-                "User-Agent": "LeadEngine/1.0",
-            },
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                resp.read()
-        except (urllib.error.HTTPError, urllib.error.URLError, Exception) as exc:
-            logger.warning("Resend API e-postası gönderilemedi (%s): %s", tenant, exc)
-
-    elif SMTP_USER:
+    if SMTP_USER and SMTP_PASS:
         msg = EmailMessage()
-        msg["Subject"] = "Yeni Müşteri Talebi"
+        msg["Subject"] = "New Lead Received"
         msg["From"] = SMTP_USER
         msg["To"] = recipient_email
-        msg.set_content(form_verileri)
+        msg.set_content(plain_fallback)
+        msg.add_alternative(html_content, subtype="html")
+
+        for i, att in enumerate(attachment_list, start=1):
+            msg.add_attachment(
+                att["data"],
+                maintype="image",
+                subtype="jpeg",
+                filename=f"photo_{i}.jpg",
+            )
 
         try:
             if SMTP_PORT == 465:
@@ -371,8 +523,14 @@ def send_lead_email_task(
                     server.ehlo()
                     server.login(SMTP_USER, SMTP_PASS)
                     server.send_message(msg)
+            return
         except Exception as exc:
             logger.warning("SMTP lead e-postası gönderilemedi (%s): %s", tenant, exc)
+            if RESEND_API_KEY:
+                _send_via_resend(recipient_email, tenant, html_content, attachment_list)
+
+    elif RESEND_API_KEY:
+        _send_via_resend(recipient_email, tenant, html_content, attachment_list)
 
     else:
         pass
@@ -384,26 +542,126 @@ class LeadPayload(BaseModel):
     name: str = Field(..., min_length=1)
     phone: str = Field(..., min_length=1)
     service: str = Field(default="")
+    address: str = Field(default="")
     message: str = Field(default="")
+
+
+def _extract_json_data(data: dict[str, Any]) -> tuple[str, str, str, str, str]:
+    """JSON gövdesinden büyük/küçük harf duyarsız şekilde alanları güvenli okur."""
+    isim = str(data.get("name") or data.get("Name") or "").strip()
+    telefon = str(data.get("phone") or data.get("Phone") or "").strip()
+    hizmet = str(data.get("service") or data.get("Service") or "").strip()
+    address = str(data.get("address") or data.get("Address") or "").strip()
+    raw_message = str(data.get("message") or data.get("Message") or "").strip()
+    return isim, telefon, hizmet, address, raw_message
+
+
+async def _extract_form_data(form: Any) -> tuple[str, str, str, str, str, list[dict[str, Any]]]:
+    """Multipart/form-data gövdesinden metin alanlarını ve RAM içi dosya eklerini ayrıştırır."""
+    def _field_str(*keys: str) -> str:
+        for key in keys:
+            val = form.get(key)
+            if isinstance(val, str) and val.strip():
+                return val.strip()
+        return ""
+
+    isim = _field_str("name", "Name")
+    telefon = _field_str("phone", "Phone")
+    hizmet = _field_str("service", "Service")
+    address = _field_str("address", "Address")
+    raw_message = _field_str("message", "Message")
+
+    attachments: list[dict[str, Any]] = []
+    candidate_files = list(form.getlist("files")) if hasattr(form, "getlist") else []
+    if not candidate_files and hasattr(form, "multi_items"):
+        candidate_files = [
+            value
+            for _, value in form.multi_items()
+            if hasattr(value, "read") and getattr(value, "filename", None)
+        ]
+
+    for file in candidate_files:
+        if not hasattr(file, "read") or not getattr(file, "filename", None):
+            continue
+        file_data = await file.read()
+        if file_data:
+            attachments.append(
+                {
+                    "filename": file.filename,
+                    "data": file_data,
+                    "content_type": getattr(file, "content_type", None) or "image/jpeg",
+                }
+            )
+
+    return isim, telefon, hizmet, address, raw_message, attachments
 
 
 @app.post("/api/lead", status_code=status.HTTP_201_CREATED)
 async def create_lead(
-    payload: LeadPayload,
     request: Request,
     background_tasks: BackgroundTasks,
 ) -> JSONResponse:
     """
-    Müşteri formundan JSON olarak gelen (name, phone, service, message) bilgilerini
-    Host header'ından veya ACTIVE_TENANT'tan çözümlenen tenant bilgisiyle leads.db içerisine kaydeder
-    ve tanımlıysa arka planda e-posta bildirimi tetikler.
+    Müşteri formundan application/json veya multipart/form-data olarak gelen
+    (name, phone, service, address, message, files) bilgilerini ayrıştırır;
+    Host header'ından veya ACTIVE_TENANT'tan çözümlenen tenant bilgisiyle leads tablosuna kaydeder
+    ve tanımlıysa arka planda modern HTML e-posta (+ RAM ekleri) bildirimini tetikler.
     """
     tenant = resolve_tenant(request)
+    content_type = (request.headers.get("content-type") or "").lower()
 
-    isim = payload.name.strip()
-    telefon = payload.phone.strip()
-    hizmet = payload.service.strip()
-    mesaj = payload.message.strip()
+    isim = ""
+    telefon = ""
+    hizmet = ""
+    address = ""
+    raw_message = ""
+    attachments: list[dict[str, Any]] = []
+
+    if "application/json" in content_type:
+        try:
+            data = await request.json()
+        except Exception as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Geçersiz JSON verisi.",
+            ) from exc
+        if not isinstance(data, dict):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="JSON gövdesi bir nesne olmalıdır.",
+            )
+        isim, telefon, hizmet, address, raw_message = _extract_json_data(data)
+
+    elif "multipart/form-data" in content_type or "application/x-www-form-urlencoded" in content_type:
+        try:
+            form = await request.form()
+        except Exception as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Geçersiz form verisi.",
+            ) from exc
+        isim, telefon, hizmet, address, raw_message, attachments = await _extract_form_data(form)
+
+    else:
+        try:
+            data = await request.json()
+            if not isinstance(data, dict):
+                raise ValueError("JSON gövdesi nesne değil.")
+            isim, telefon, hizmet, address, raw_message = _extract_json_data(data)
+        except Exception:
+            try:
+                form = await request.form()
+            except Exception as exc:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Desteklenmeyen veya geçersiz istek gövdesi.",
+                ) from exc
+            isim, telefon, hizmet, address, raw_message, attachments = await _extract_form_data(form)
+
+    if address:
+        db_mesaj = f"Address: {address}\n\nMessage: {raw_message}"
+    else:
+        db_mesaj = raw_message
 
     if not isim:
         raise HTTPException(
@@ -430,7 +688,7 @@ async def create_lead(
                         VALUES (%s, %s, %s, %s, %s, %s)
                         RETURNING id;
                         """,
-                        (tenant, isim, telefon, hizmet, mesaj, olusturulma_tarihi_dt),
+                        (tenant, isim, telefon, hizmet, db_mesaj, olusturulma_tarihi_dt),
                     )
                     inserted = cursor.fetchone()
                     lead_id = inserted["id"] if inserted else None
@@ -442,7 +700,7 @@ async def create_lead(
             detail="Lead veritabanına kaydedilemedi.",
         ) from exc
 
-    recipient_email = TENANT_EMAILS.get(tenant)
+    recipient_email = TENANT_EMAILS.get(tenant) or SMTP_USER or "chcroot55@gmail.com"
     if recipient_email:
         background_tasks.add_task(
             send_lead_email_task,
@@ -452,8 +710,10 @@ async def create_lead(
             isim=isim,
             telefon=telefon,
             hizmet=hizmet,
-            mesaj=mesaj,
+            adres=address,
+            mesaj=raw_message,
             olusturulma_tarihi=olusturulma_tarihi,
+            attachments=attachments,
         )
 
     return JSONResponse(

@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Off Duty Junk Removal LLC | Firefighter-Owned Junk Removal in Belleair Bluffs &amp; Pinellas County, FL</title>
+  <meta name="description" content="Firefighter-owned junk removal, shed demolition, garage cleanouts, and construction debris hauling in Belleair Bluffs, Clearwater, Largo, and Seminole, FL. Helping Citizens On and Off Duty. Call (727) 793-4857.">
+  <meta name="keywords" content="Off Duty Junk Removal LLC, firefighter junk removal Belleair Bluffs FL, Clearwater junk removal, Largo garage cleanout, Seminole shed demolition, Indian Rocks Rd Belleair Bluffs 33770">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#cc1c1c">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Off Duty Junk Removal LLC | Helping Citizens On and Off Duty">
+  <meta property="og:description" content="Firefighter-owned junk removal, shed tear-downs, and property cleanouts in Belleair Bluffs, Clearwater, Largo &amp; Seminole, FL. Call (727) 793-4857.">
+  <meta property="og:image" content="./1_after.jpg">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Brand Logo Favicon -->
+  <link rel="icon" href="./favicon.jpg">
+
+  <!-- Local Business Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Off Duty Junk Removal LLC",
+    "slogan": "Helping Citizens On and Off Duty",
+    "description": "Firefighter-owned full-service junk removal, residential and commercial cleanouts, shed demolition, and construction debris hauling serving Belleair Bluffs, Clearwater, Largo, and Seminole, FL.",
+    "telephone": "+1-727-793-4857",
+    "priceRange": "$$",
+    "image": "./favicon.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "128 Indian Rocks Rd S",
+      "addressLocality": "Belleair Bluffs",
+      "addressRegion": "FL",
+      "postalCode": "33770",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 27.9163,
+      "longitude": -82.8172
+    },
+    "sameAs": [
+      "https://www.instagram.com/offduty_junkremoval/",
+      "https://www.facebook.com/OffDutyJunkRemoval",
+      "https://maps.app.goo.gl/FwE2MvurQknsCESw6"
+    ],
+    "areaServed": [
+      { "@type": "City", "name": "Belleair Bluffs" },
+      { "@type": "City", "name": "Clearwater" },
+      { "@type": "City", "name": "Largo" },
+      { "@type": "City", "name": "Seminole" }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "07:00",
+        "closes": "19:00"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Leaflet.js v1.9.4 CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer crossorigin=""></script>
+
+  <style>
+    /* Brand Color Tokens Extracted Directly from ./favicon.jpg Maltese Cross Logo */
+    :root {
+      --brand-red: #cc1c1c;
+      --brand-red-bright: #dc2626;
+      --brand-red-dark: #991b1b;
+      --brand-gold: #e59423;
+      --brand-black: #09090b;
+      --brand-charcoal: #18181b;
+      --brand-white: #ffffff;
+    }
+
+    /* Firehouse Crimson & Charcoal Hazard Stripe Accent */
+    .firehouse-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--brand-red),
+        var(--brand-red) 12px,
+        var(--brand-charcoal) 12px,
+        var(--brand-charcoal) 24px
+      );
+    }
+
+    /* Native Modal Lightbox Scroll Containment & Backdrop */
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: rgba(9, 9, 11, 0.93);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    /* Leaflet Custom Theme Overrides */
+    .leaflet-container {
+      background: var(--brand-charcoal);
+      font-family: inherit;
+    }
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      background: var(--brand-charcoal);
+      color: #f4f4f5;
+      border: 1px solid var(--brand-red-bright);
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- Top Utility Announcement Bar -->
+  <div class="bg-[#cc1c1c] text-white text-xs sm:text-sm font-bold tracking-wide border-b border-red-900">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-white animate-pulse"></span>
+        <span>FIREFIGHTER-OWNED &bull; SERVING BELLEAIR BLUFFS, CLEARWATER, LARGO &amp; SEMINOLE</span>
+      </div>
+      <div class="hidden md:flex items-center gap-4">
+        <span>Helping Citizens On &amp; Off Duty</span>
+        <span aria-hidden="true">|</span>
+        <a href="tel:+17277934857" class="underline decoration-2 underline-offset-2 hover:text-amber-300">Call Now: (727) 793-4857</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header (Logo + Always-Visible Social Icons on Mobile & Desktop) -->
+  <header class="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800">
+    <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between gap-3">
+
+      <!-- Brand Logo (./favicon.jpg) + Name -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-md">
+        <img src="./favicon.jpg" alt="Off Duty Junk Removal LLC Logo - Helping Citizens On and Off Duty" width="804" height="804" class="w-12 h-12 sm:w-13 sm:h-13 rounded-full object-cover border-2 border-[#cc1c1c] bg-white shrink-0 transition-transform duration-200 group-hover:scale-105 shadow-md shadow-red-950/50">
+        <div class="leading-tight">
+          <span class="block text-sm sm:text-lg font-black uppercase tracking-tight text-white">Off Duty <span class="text-red-500">Junk Removal</span></span>
+          <span class="block text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400">LLC &bull; Belleair Bluffs, FL</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-sm font-bold uppercase tracking-wider text-zinc-300">
+        <a href="#services" class="hover:text-red-500 transition-colors">Services</a>
+        <a href="#before-after" class="hover:text-red-500 transition-colors">Before &amp; After</a>
+        <a href="#how-it-works" class="hover:text-red-500 transition-colors">Process</a>
+        <a href="#service-area" class="hover:text-red-500 transition-colors">Service Area</a>
+        <a href="#quote-form" class="text-red-500 hover:text-red-400 transition-colors">Free Estimate</a>
+      </nav>
+
+      <!-- Always-Visible Right Controls: Social Icons (Visible on Mobile!) + Call CTA + Mobile Menu Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+
+        <!-- Social Media SVG Icons: Real Business URLs, NEVER hidden inside mobile menu -->
+        <div class="flex items-center gap-1.5 sm:gap-2" aria-label="Social Media and Map Links">
+          <a href="https://maps.app.goo.gl/FwE2MvurQknsCESw6" target="_blank" rel="noopener noreferrer" aria-label="Off Duty Junk Removal LLC on Google Maps" title="Google Maps Location" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-700 hover:border-red-500 text-zinc-200 hover:text-red-500 flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/OffDutyJunkRemoval" target="_blank" rel="noopener noreferrer" aria-label="Off Duty Junk Removal LLC on Facebook" title="Facebook" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-700 hover:border-red-500 text-zinc-200 hover:text-red-500 flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/offduty_junkremoval/" target="_blank" rel="noopener noreferrer" aria-label="Off Duty Junk Removal LLC on Instagram" title="Instagram" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-700 hover:border-red-500 text-zinc-200 hover:text-red-500 flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Desktop Phone Button -->
+        <a href="tel:+17277934857" class="hidden sm:inline-flex items-center gap-2 bg-[#cc1c1c] hover:bg-red-500 text-white font-black text-sm px-4 py-2.5 rounded-lg transition-colors shadow-lg shadow-red-900/30">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+          </svg>
+          <span>(727) 793-4857</span>
+        </a>
+
+        <!-- Mobile Hamburger Button (Toggles Only Nav Links, Never Hides Social Icons) -->
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Toggle Navigation Menu" class="lg:hidden w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 hover:border-red-500 flex items-center justify-center">
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M6 6l12 12M6 18L18 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Navigation Panel (Links Only) -->
+    <div id="mobile-nav-panel" class="hidden lg:hidden bg-zinc-900 border-t border-zinc-800 px-4 py-4">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-3 text-sm font-bold uppercase tracking-wider">
+        <a href="#services" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-zinc-800 text-zinc-200 hover:text-red-400">Services</a>
+        <a href="#before-after" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-zinc-800 text-zinc-200 hover:text-red-400">Before &amp; After Proof</a>
+        <a href="#how-it-works" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-zinc-800 text-zinc-200 hover:text-red-400">How It Works</a>
+        <a href="#service-area" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-zinc-800 text-zinc-200 hover:text-red-400">Our Service Area</a>
+        <a href="#quote-form" class="mobile-nav-link py-2.5 px-3 rounded-lg bg-[#cc1c1c] text-white text-center font-black">Get a Free Estimate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO SECTION WITH PHOTO ESTIMATE LEAD FORM -->
+    <section class="relative overflow-hidden bg-zinc-950 border-b border-zinc-800">
+      <!-- Subtle Firehouse Crimson Glow -->
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(204,28,28,0.16),transparent_52%)]" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 py-12 lg:py-20 grid lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left Hero Copy & Visual Proof -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-zinc-900 border border-red-600/50 text-red-400 text-xs font-extrabold uppercase tracking-widest px-3.5 py-1.5 rounded-full">
+            <svg class="w-4 h-4 shrink-0 text-red-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+            </svg>
+            <span>Firefighter-Owned &bull; Helping Citizens On &amp; Off Duty</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.06]">
+            Fast, Disciplined <span class="text-red-500">Junk Removal</span> in Belleair Bluffs &amp; Pinellas County.
+          </h1>
+
+          <p class="text-lg sm:text-xl text-zinc-300 leading-relaxed max-w-2xl">
+            Founded by a local career firefighter, <strong class="text-white">Off Duty Junk Removal LLC</strong> brings first-responder reliability to every haul. From packed garages and shed demolitions to remodel debris, we load every pound and sweep clean—at one upfront price.
+          </p>
+
+          <!-- Key Trust Badges -->
+          <div class="grid sm:grid-cols-3 gap-3 pt-1">
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3.5 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-red-600/15 text-red-500 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-extrabold text-white">Same-Day Pickup</p>
+                <p class="text-xs text-zinc-400">Fast 33770 dispatch</p>
+              </div>
+            </div>
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3.5 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-red-600/15 text-red-500 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-extrabold text-white">Upfront Pricing</p>
+                <p class="text-xs text-zinc-400">Zero surprise dump fees</p>
+              </div>
+            </div>
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3.5 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-red-600/15 text-red-500 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-extrabold text-white">We Sweep Clean</p>
+                <p class="text-xs text-zinc-400">Full labor included</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Action Row -->
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="tel:+17277934857" class="inline-flex items-center gap-2.5 bg-zinc-900 hover:bg-zinc-800 border-2 border-[#cc1c1c] text-white font-black px-6 py-3.5 rounded-xl transition-colors">
+              <svg class="w-5 h-5 text-red-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+              </svg>
+              <span>Call (727) 793-4857</span>
+            </a>
+            <a href="#before-after" class="inline-flex items-center gap-2 text-sm font-bold text-zinc-300 hover:text-red-400 transition-colors underline underline-offset-4">
+              <span>See Real Pinellas County Cleanouts</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Hero Visual Proof Card (Uses Local ./1_before.jpg & ./1_after.jpg with LCP Priority) -->
+          <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3 sm:p-4 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Recent Local Job &bull; 2-Car Garage &amp; Construction Debris Cleanout</span>
+              <span class="text-xs text-zinc-400 hidden sm:inline">Click any photo to zoom</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" class="lightbox-trigger group relative overflow-hidden rounded-xl border border-zinc-700 bg-zinc-950 text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500" data-src="./1_before.jpg" data-caption="BEFORE: 2-Car Garage packed with wood pallets, heavy trash bags, concrete rubble, and remodel debris.">
+                <img src="./1_before.jpg" alt="Garage packed with pallets, construction rubble, and contractor trash bags before Off Duty Junk Removal LLC cleanout" width="3072" height="4096" fetchpriority="high" class="w-full h-44 sm:h-56 object-cover transition-transform duration-300 group-hover:scale-105">
+                <span class="absolute top-2.5 left-2.5 bg-zinc-950/90 border border-red-600 text-red-400 text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded shadow">Before</span>
+              </button>
+              <button type="button" class="lightbox-trigger group relative overflow-hidden rounded-xl border border-red-600/70 bg-zinc-950 text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500" data-src="./1_after.jpg" data-caption="AFTER: Same 2-car garage completely cleared and swept spotless by Off Duty Junk Removal LLC.">
+                <img src="./1_after.jpg" alt="Spotless empty garage after full junk removal and floor sweep by Off Duty Junk Removal LLC" width="3072" height="4096" fetchpriority="high" class="w-full h-44 sm:h-56 object-cover transition-transform duration-300 group-hover:scale-105">
+                <span class="absolute top-2.5 left-2.5 bg-[#cc1c1c] text-white text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded shadow">After</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Column: Lead Capture Form (Photo Upload + Required Address + FormData) -->
+        <div id="quote-form" class="lg:col-span-5 scroll-mt-24">
+          <div class="bg-zinc-900 border-2 border-[#cc1c1c] rounded-2xl shadow-2xl shadow-black/70 overflow-hidden">
+            <div class="firehouse-stripe h-2.5 w-full" aria-hidden="true"></div>
+            <div class="p-6 sm:p-8">
+              <div class="mb-6">
+                <span class="inline-block text-xs font-black uppercase tracking-widest text-amber-400 mb-1">Photo Estimate &bull; Fast Dispatch</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Get a Free Estimate</h2>
+                <p class="text-sm text-zinc-400 mt-1">Upload 1 to 4 photos of your junk, enter your address, and our crew will reach out with a fast quote.</p>
+              </div>
+
+              <!-- Lead Form -->
+              <form id="lead-form" enctype="multipart/form-data" class="space-y-4" novalidate>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="lead-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Name <span class="text-red-500">*</span></label>
+                    <input id="lead-name" name="name" type="text" required autocomplete="name" placeholder="e.g. Mike Reynolds" class="w-full bg-zinc-950 border border-zinc-700 focus:border-red-500 focus:ring-2 focus:ring-red-600/25 rounded-xl px-4 py-3 text-white placeholder-zinc-500 text-sm outline-none transition">
+                  </div>
+
+                  <div>
+                    <label for="lead-phone" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Phone <span class="text-red-500">*</span></label>
+                    <input id="lead-phone" name="phone" type="tel" required autocomplete="tel" placeholder="(727) 555-0199" class="w-full bg-zinc-950 border border-zinc-700 focus:border-red-500 focus:ring-2 focus:ring-red-600/25 rounded-xl px-4 py-3 text-white placeholder-zinc-500 text-sm outline-none transition">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="lead-service" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Service <span class="text-red-500">*</span></label>
+                  <select id="lead-service" name="service" required class="w-full bg-zinc-950 border border-zinc-700 focus:border-red-500 focus:ring-2 focus:ring-red-600/25 rounded-xl px-4 py-3 text-white text-sm outline-none transition">
+                    <option value="">Select a service...</option>
+                    <option value="Junk Removal">Junk Removal</option>
+                    <option value="Appliance Removal">Appliance Removal</option>
+                    <option value="Furniture Removal">Furniture Removal</option>
+                    <option value="Property Cleanout">Property Cleanout</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="lead-address" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Address <span class="text-red-500">*</span></label>
+                  <input id="lead-address" name="address" type="text" required autocomplete="street-address" placeholder="Street Address &amp; City (e.g., 128 Indian Rocks Rd S, Belleair Bluffs)" class="w-full bg-zinc-950 border border-zinc-700 focus:border-red-500 focus:ring-2 focus:ring-red-600/25 rounded-xl px-4 py-3 text-white placeholder-zinc-500 text-sm outline-none transition">
+                </div>
+
+                <div>
+                  <label for="lead-message" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Message</label>
+                  <textarea id="lead-message" name="message" rows="2" placeholder="Describe items, gate/garage access, or preferred pickup day..." class="w-full bg-zinc-950 border border-zinc-700 focus:border-red-500 focus:ring-2 focus:ring-red-600/25 rounded-xl px-4 py-3 text-white placeholder-zinc-500 text-sm outline-none transition resize-y"></textarea>
+                </div>
+
+                <div>
+                  <label for="lead-files" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Upload Junk Photos <span class="text-red-500">* (1–4 Photos)</span></label>
+                  <div class="bg-zinc-950 border border-dashed border-zinc-600 hover:border-red-500 rounded-xl p-3.5 transition-colors">
+                    <input id="lead-files" name="files" type="file" multiple accept="image/*" required class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-black file:uppercase file:tracking-wider file:bg-[#cc1c1c] file:text-white hover:file:bg-red-500 file:cursor-pointer cursor-pointer">
+                    <p id="lead-file-status" class="mt-2 text-[11px] text-zinc-400">Select between 1 and 4 clear photos of the items or area to be hauled.</p>
+                  </div>
+                </div>
+
+                <!-- Inline Validation / Network Error Box -->
+                <p id="lead-error" class="hidden text-xs font-semibold text-red-400 bg-red-950/60 border border-red-700 rounded-lg px-3 py-2" role="alert"></p>
+
+                <button id="lead-submit-btn" type="submit" class="w-full bg-[#cc1c1c] hover:bg-red-500 active:scale-[0.99] text-white font-black uppercase tracking-wider text-sm py-4 rounded-xl transition shadow-lg shadow-red-950/50 cursor-pointer flex items-center justify-center gap-2">
+                  <span>Get a Free Estimate</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </button>
+
+                <p class="text-[11px] text-center text-zinc-400">
+                  Prefer to talk right now? Call <a href="tel:+17277934857" class="text-red-400 font-bold hover:underline">(727) 793-4857</a>
+                </p>
+              </form>
+
+              <!-- Form Success Message (Hidden until POST /api/lead succeeds) -->
+              <div id="lead-success" class="hidden py-10 px-4 text-center space-y-4 bg-zinc-950 border border-red-600/50 rounded-xl" role="status" aria-live="polite">
+                <div class="w-14 h-14 mx-auto rounded-full bg-red-600/20 text-red-500 flex items-center justify-center">
+                  <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <p class="text-xl font-black text-white">Thank you! We'll review your details and photos, and contact you shortly.</p>
+                <p class="text-sm text-zinc-400">Need immediate dispatch in Pinellas County? Call us directly at <a href="tel:+17277934857" class="text-red-400 font-bold underline">(727) 793-4857</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TRUST & CREDIBILITY STRIP -->
+    <section class="bg-zinc-900 border-b border-zinc-800 py-8">
+      <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-left">
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-zinc-950 border border-red-700/60 text-red-500 flex items-center justify-center shrink-0 font-black text-lg">01</div>
+          <div>
+            <p class="font-extrabold text-white text-sm sm:text-base">Firefighter-Owned</p>
+            <p class="text-xs text-zinc-400">Integrity &amp; discipline on every job</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-zinc-950 border border-red-700/60 text-red-500 flex items-center justify-center shrink-0 font-black text-lg">02</div>
+          <div>
+            <p class="font-extrabold text-white text-sm sm:text-base">Volume-Based Rates</p>
+            <p class="text-xs text-zinc-400">Pay only for truck space used</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-zinc-950 border border-red-700/60 text-red-500 flex items-center justify-center shrink-0 font-black text-lg">03</div>
+          <div>
+            <p class="font-extrabold text-white text-sm sm:text-base">Local 33770 Crew</p>
+            <p class="text-xs text-zinc-400">Based on Indian Rocks Rd S</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-zinc-950 border border-red-700/60 text-red-500 flex items-center justify-center shrink-0 font-black text-lg">04</div>
+          <div>
+            <p class="font-extrabold text-white text-sm sm:text-base">Licensed &amp; Insured</p>
+            <p class="text-xs text-zinc-400">Safe protection for your property</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE SERVICES SECTION -->
+    <section id="services" class="py-16 lg:py-24 bg-zinc-950 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-red-500">What We Haul</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Full-Service Junk Removal &amp; Hauling</h2>
+          </div>
+          <p class="text-zinc-400 max-w-md text-sm sm:text-base">
+            You point, we load. From single bulky appliances to full property cleanouts and backyard demolitions, our off-duty crew handles all the heavy lifting.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Service 1 (with local photo) -->
+          <article class="bg-zinc-900 border border-zinc-800 hover:border-red-600/70 rounded-2xl overflow-hidden flex flex-col transition-colors">
+            <button type="button" class="lightbox-trigger relative h-56 w-full overflow-hidden bg-zinc-950 cursor-zoom-in group" data-src="./1_after.jpg" data-caption="Cleanout Result: Empty, swept 2-car garage ready to park in again.">
+              <img src="./1_after.jpg" alt="Cleared two-car garage floor after junk hauling in Pinellas County" width="3072" height="4096" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+              <span class="absolute bottom-3 right-3 bg-zinc-950/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-md border border-red-600/60">Tap to Zoom</span>
+            </button>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-xl font-black text-white mb-2">Garage, Attic &amp; Home Cleanouts</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed flex-1">
+                Reclaim your garage or spare rooms fast. We clear out years of accumulated boxes, wooden pallets, tools, shelving, and household clutter—leaving your concrete swept clean.
+              </p>
+              <a href="#quote-form" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-red-400 hover:text-red-300">
+                <span>Book a Garage Cleanout</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 2 (with local photo) -->
+          <article class="bg-zinc-900 border border-zinc-800 hover:border-red-600/70 rounded-2xl overflow-hidden flex flex-col transition-colors">
+            <button type="button" class="lightbox-trigger relative h-56 w-full overflow-hidden bg-zinc-950 cursor-zoom-in group" data-src="./2_before.jpg" data-caption="Shed Demolition: Backyard bamboo-clad storage shed prior to full tear-down and haul-away.">
+              <img src="./2_before.jpg" alt="Backyard storage shed ready for demolition and removal in Pinellas County" width="3024" height="4032" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+              <span class="absolute bottom-3 right-3 bg-zinc-950/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-md border border-red-600/60">Tap to Zoom</span>
+            </button>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-xl font-black text-white mb-2">Shed Demolition &amp; Removal</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed flex-1">
+                Got an old, storm-damaged, or unwanted backyard shed? We safely dismantle wood, metal, resin, and custom tiki/bamboo sheds, haul every scrap away, and rake the pad clean.
+              </p>
+              <a href="#quote-form" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-red-400 hover:text-red-300">
+                <span>Schedule Shed Tear-Down</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 3 (with local photo) -->
+          <article class="bg-zinc-900 border border-zinc-800 hover:border-red-600/70 rounded-2xl overflow-hidden flex flex-col transition-colors">
+            <button type="button" class="lightbox-trigger relative h-56 w-full overflow-hidden bg-zinc-950 cursor-zoom-in group" data-src="./3_before.jpg" data-caption="Remodel Debris: Patio stacked with old stainless sink, doors, screen panels, and contractor bags.">
+              <img src="./3_before.jpg" alt="Carport patio filled with kitchen remodel debris, old sink, doors, and trash bags" width="3024" height="4032" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+              <span class="absolute bottom-3 right-3 bg-zinc-950/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-md border border-red-600/60">Tap to Zoom</span>
+            </button>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-xl font-black text-white mb-2">Construction &amp; Remodel Debris</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed flex-1">
+                Skip the ugly driveway dumpster. We haul drywall, broken tile, concrete chunks, cabinetry, old sinks, doors, lumber, and contractor bags for homeowners and Pinellas contractors.
+              </p>
+              <a href="#quote-form" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-red-400 hover:text-red-300">
+                <span>Clear Remodel Debris</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="bg-zinc-900 border border-zinc-800 hover:border-red-600/70 rounded-2xl p-6 flex flex-col transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-red-600/15 text-red-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 11V7a2 2 0 012-2h12a2 2 0 012 2v4M2 11h20v6a2 2 0 01-2 2H4a2 2 0 01-2-2v-6zm4 8v2m12-2v2"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-black text-white mb-2">Furniture &amp; Appliance Hauling</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed flex-1">
+              Heavy sleeper sofas, sectionals, mattresses, refrigerators, washers, dryers, and water heaters carried safely out of your home without scuffing walls or doorways.
+            </p>
+            <a href="#quote-form" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-red-400 hover:text-red-300">
+              <span>Get Curbside or In-Home Pickup</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Service 5 -->
+          <article class="bg-zinc-900 border border-zinc-800 hover:border-red-600/70 rounded-2xl p-6 flex flex-col transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-red-600/15 text-red-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-black text-white mb-2">Estate &amp; Realtor Turnovers</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed flex-1">
+              Compassionate, thorough whole-house cleanouts for families, estate managers, landlords, and listing agents preparing properties for market across Clearwater, Largo, and Seminole.
+            </p>
+            <a href="#quote-form" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-red-400 hover:text-red-300">
+              <span>Request Property Cleanout</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Service 6 -->
+          <article class="bg-zinc-900 border border-zinc-800 hover:border-red-600/70 rounded-2xl p-6 flex flex-col transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-red-600/15 text-red-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22v-9m0 0c-3.5 0-6-2.5-6-6 0-2.5 2-4.5 6-5 4 .5 6 2.5 6 5 0 3.5-2.5 6-6 6z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-black text-white mb-2">Yard Waste, Fencing &amp; Storm Debris</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed flex-1">
+              Florida storm cleanup, palm fronds, downed limbs, old vinyl or wood fence panels, patio pavers, and lanai screen enclosures hauled fast so your yard stays HOA-compliant.
+            </p>
+            <a href="#quote-form" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-red-400 hover:text-red-300">
+              <span>Schedule Yard Cleanup</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE & AFTER TRANSFORMATION GALLERY (ALL 6 LOCAL PROJECT IMAGES) -->
+    <section id="before-after" class="py-16 lg:py-24 bg-zinc-900 border-y border-zinc-800 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-black uppercase tracking-widest text-red-500">Real Local Results</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Before &amp; After Transformations</h2>
+          <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+            Every photo below is real Pinellas County work completed by our crew. Click any image to open it full-screen.
+          </p>
+        </div>
+
+        <div class="space-y-10">
+
+          <!-- Project 1: Garage Cleanout -->
+          <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-xl font-black text-white">Project #1: 2-Car Garage &amp; Concrete Rubble Cleanout</h3>
+                <p class="text-sm text-zinc-400">Cleared heavy wood pallets, demolition debris, masonry rubble, and over 25 contractor bags.</p>
+              </div>
+              <span class="bg-red-600/15 text-red-400 border border-red-600/40 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Belleair Bluffs / Largo Area</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <button type="button" class="lightbox-trigger group relative overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 text-left cursor-zoom-in" data-src="./1_before.jpg" data-caption="Project #1 BEFORE: Garage packed with pallets, heavy trash bags, tile, and concrete demolition debris.">
+                <img src="./1_before.jpg" alt="Before garage cleanout with wood pallets and concrete debris" width="3072" height="4096" loading="lazy" class="w-full h-72 sm:h-80 object-cover transition-transform duration-300 group-hover:scale-105">
+                <span class="absolute top-3 left-3 bg-zinc-950/90 border border-red-600 text-red-400 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-md shadow">Before</span>
+              </button>
+              <button type="button" class="lightbox-trigger group relative overflow-hidden rounded-xl border border-red-600/60 bg-zinc-900 text-left cursor-zoom-in" data-src="./1_after.jpg" data-caption="Project #1 AFTER: Full garage cleared, organized, and swept clean to the concrete slab.">
+                <img src="./1_after.jpg" alt="After garage cleanout completely cleared and swept clean" width="3072" height="4096" loading="lazy" class="w-full h-72 sm:h-80 object-cover transition-transform duration-300 group-hover:scale-105">
+                <span class="absolute top-3 left-3 bg-[#cc1c1c] text-white text-xs font-black uppercase tracking-wider px-3 py-1 rounded-md shadow">After</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Project 2: Backyard Shed Demolition -->
+          <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-xl font-black text-white">Project #2: Backyard Shed Demolition &amp; Pad Clearing</h3>
+                <p class="text-sm text-zinc-400">Complete tear-down and haul-away of an outdoor bamboo-clad storage shed on backyard pavers.</p>
+              </div>
+              <span class="bg-red-600/15 text-red-400 border border-red-600/40 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Clearwater / Seminole Area</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <button type="button" class="lightbox-trigger group relative overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 text-left cursor-zoom-in" data-src="./2_before.jpg" data-caption="Project #2 BEFORE: Backyard storage shed standing on paver patio before demolition.">
+                <img src="./2_before.jpg" alt="Before backyard bamboo shed demolition in Clearwater FL" width="3024" height="4032" loading="lazy" class="w-full h-72 sm:h-80 object-cover transition-transform duration-300 group-hover:scale-105">
+                <span class="absolute top-3 left-3 bg-zinc-950/90 border border-red-600 text-red-400 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-md shadow">Before</span>
+              </button>
+              <button type="button" class="lightbox-trigger group relative overflow-hidden rounded-xl border border-red-600/60 bg-zinc-900 text-left cursor-zoom-in" data-src="./2_after.jpg" data-caption="Project #2 AFTER: Shed completely dismantled, hauled away, and yard pad raked clean.">
+                <img src="./2_after.jpg" alt="After backyard shed demolition with clear paver yard space" width="3024" height="4032" loading="lazy" class="w-full h-72 sm:h-80 object-cover transition-transform duration-300 group-hover:scale-105">
+                <span class="absolute top-3 left-3 bg-[#cc1c1c] text-white text-xs font-black uppercase tracking-wider px-3 py-1 rounded-md shadow">After</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Project 3: Carport & Patio Remodel Debris -->
+          <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-xl font-black text-white">Project #3: Covered Patio &amp; Remodel Debris Haul-Away</h3>
+                <p class="text-sm text-zinc-400">Removed stainless double kitchen sink, doors, screen lattice, moving boxes, and remodel scrap.</p>
+              </div>
+              <span class="bg-red-600/15 text-red-400 border border-red-600/40 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Pinellas County Residential</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <button type="button" class="lightbox-trigger group relative overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 text-left cursor-zoom-in" data-src="./3_before.jpg" data-caption="Project #3 BEFORE: Covered brick-paver patio blocked with old sink, doors, screen panels, and renovation junk.">
+                <img src="./3_before.jpg" alt="Before patio cleanout piled with old sink, doors, and remodel debris" width="3024" height="4032" loading="lazy" class="w-full h-72 sm:h-80 object-cover transition-transform duration-300 group-hover:scale-105">
+                <span class="absolute top-3 left-3 bg-zinc-950/90 border border-red-600 text-red-400 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-md shadow">Before</span>
+              </button>
+              <button type="button" class="lightbox-trigger group relative overflow-hidden rounded-xl border border-red-600/60 bg-zinc-900 text-left cursor-zoom-in" data-src="./3_after.jpg" data-caption="Project #3 AFTER: Covered brick-paver patio completely cleared and swept clean.">
+                <img src="./3_after.jpg" alt="After patio cleanout showing spotless brick pavers" width="3024" height="4032" loading="lazy" class="w-full h-72 sm:h-80 object-cover transition-transform duration-300 group-hover:scale-105">
+                <span class="absolute top-3 left-3 bg-[#cc1c1c] text-white text-xs font-black uppercase tracking-wider px-3 py-1 rounded-md shadow">After</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section id="how-it-works" class="py-16 lg:py-24 bg-zinc-950 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-black uppercase tracking-widest text-red-500">Zero-Hassle Process</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Junk Gone in 3 Simple Steps</h2>
+          <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+            No dragging heavy items to the curb. No waiting weeks for city bulk pickup.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-7 relative">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#cc1c1c] text-white font-black text-xl mb-5">1</span>
+            <h3 class="text-xl font-black text-white mb-2">Send Photos or Call</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Upload 1–4 photos in our form above or call <a href="tel:+17277934857" class="text-red-400 font-bold hover:underline">(727) 793-4857</a>. We lock in a convenient arrival window—often the same day.
+            </p>
+          </div>
+          <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-7 relative">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#cc1c1c] text-white font-black text-xl mb-5">2</span>
+            <h3 class="text-xl font-black text-white mb-2">Upfront On-Site Estimate</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Our crew inspects your items and gives you a firm, all-inclusive price based on volume—covering labor, hauling, and Pinellas County disposal fees before we lift a finger.
+            </p>
+          </div>
+          <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-7 relative">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#cc1c1c] text-white font-black text-xl mb-5">3</span>
+            <h3 class="text-xl font-black text-white mb-2">We Haul &amp; Sweep Clean</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Give us the green light and we load everything immediately, sort donations and recyclables, and sweep the driveway, garage, or patio before pulling out.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR SERVICE AREA WITH LEAFLET.JS MAP (CENTERED ON INDIAN ROCKS RD, BELLEAIR BLUFFS) -->
+    <section id="service-area" class="py-16 lg:py-24 bg-zinc-900 border-y border-zinc-800 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
+
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-red-500">Local Pinellas Dispatch</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Our Service Area</h2>
+            <p class="text-zinc-300 mt-3 text-sm sm:text-base leading-relaxed">
+              Headquartered at <strong class="text-white">128 Indian Rocks Rd S, Belleair Bluffs, FL 33770</strong>, our trucks roll daily across Mid-Pinellas and neighboring coastal cities.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#cc1c1c] shrink-0"></span>
+              <span class="font-bold text-white">Belleair Bluffs (HQ)</span>
+            </div>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#cc1c1c] shrink-0"></span>
+              <span class="font-bold text-white">Clearwater</span>
+            </div>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#cc1c1c] shrink-0"></span>
+              <span class="font-bold text-white">Largo</span>
+            </div>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#cc1c1c] shrink-0"></span>
+              <span class="font-bold text-white">Seminole</span>
+            </div>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 flex items-center gap-2.5 col-span-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+              <span class="font-bold text-zinc-200">Surrounding Pinellas County (Belleair, Indian Rocks Beach, Dunedin, Pinellas Park &amp; St. Petersburg)</span>
+            </div>
+          </div>
+
+          <div class="bg-zinc-950 border border-red-600/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-wider font-bold text-zinc-400">Directions &amp; Reviews</p>
+              <p class="text-sm font-bold text-white">128 Indian Rocks Rd S, Belleair Bluffs</p>
+            </div>
+            <a href="https://maps.app.goo.gl/FwE2MvurQknsCESw6" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-[#cc1c1c] hover:bg-red-500 text-white font-black text-xs uppercase tracking-wider px-4 py-3 rounded-lg text-center transition-colors">
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl overflow-hidden border-2 border-zinc-700 shadow-2xl bg-zinc-950">
+            <div class="bg-zinc-950 px-4 py-2.5 border-b border-zinc-800 flex items-center justify-between text-xs">
+              <span class="font-bold text-zinc-300">Primary Coverage Radius &bull; Indian Rocks Rd, Belleair Bluffs, FL 33770</span>
+              <span class="inline-flex items-center gap-1.5 text-red-400 font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-600/60 border border-red-500"></span>
+                Active Dispatch Zone
+              </span>
+            </div>
+            <div id="service-map" class="w-full h-[380px] sm:h-[440px] z-10" aria-label="Interactive service area map centered on Indian Rocks Rd, Belleair Bluffs, FL"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- REVIEWS & FAQ SECTION -->
+    <section class="py-16 lg:py-24 bg-zinc-950">
+      <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-12">
+
+        <!-- Local Customer Reviews -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-red-500">5-Star Reputation</span>
+            <h2 class="text-3xl font-black text-white mt-1">Trusted by Pinellas Neighbors</h2>
+          </div>
+
+          <div class="space-y-4">
+            <blockquote class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+              <div class="flex items-center gap-1 text-amber-400 mb-2" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                "Kyle with Off Duty Junk Removal was incredibly professional, courteous, and dependable. He responded quickly and hauled away trash, plants, and other items from my mother’s home on a Saturday evening. He went above and beyond, offering excellent service at a reasonable rate.
+Knowing he’s also a firefighter makes his dedication to helping others even more impressive. I highly recommend Kyle and Off Duty Junk Removal!"
+              </p>
+              <footer class="mt-3 text-xs font-bold text-zinc-400 uppercase tracking-wider">Sandra Anderson &mdash; Belleair Bluffs, FL</footer>
+            </blockquote>
+
+            <blockquote class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+              <div class="flex items-center gap-1 text-amber-400 mb-2" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                "Great experience from start to finish! Kyle was professional, kind, and very fair with pricing. The entire process quick and easy. I truly appreciate their honesty and excellent customer service. Highly recommend!"
+              </p>
+              <footer class="mt-3 text-xs font-bold text-zinc-400 uppercase tracking-wider">Ashley Incorvaia &mdash; Belleair Bluffs, FL</footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Frequently Asked Questions -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-red-500">Common Questions</span>
+            <h2 class="text-3xl font-black text-white mt-1">Junk Removal FAQ</h2>
+          </div>
+
+          <div class="space-y-3">
+            <details class="group bg-zinc-900 border border-zinc-800 rounded-xl p-5 open:border-red-600/60">
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-white list-none">
+                <span>How is pricing calculated?</span>
+                <span class="text-red-500 font-black text-xl transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                Pricing is based strictly on how much space your items take up in our truck or trailer—plus heavy material surcharges only for dense concrete, tile, or dirt. Labor, loading, cleanup, and Pinellas County transfer station fees are all included in your upfront quote.
+              </p>
+            </details>
+
+            <details class="group bg-zinc-900 border border-zinc-800 rounded-xl p-5 open:border-red-600/60">
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-white list-none">
+                <span>Do I have to haul items to the driveway first?</span>
+                <span class="text-red-500 font-black text-xl transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                Not at all. Leave everything right where it sits—in the garage, attic, backyard, or upstairs room. Our crew handles all lifting, carrying, and loading safely.
+              </p>
+            </details>
+
+            <details class="group bg-zinc-900 border border-zinc-800 rounded-xl p-5 open:border-red-600/60">
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-white list-none">
+                <span>How fast can you get to Clearwater, Largo, or Seminole?</span>
+                <span class="text-red-500 font-black text-xl transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                Because we are based centrally on Indian Rocks Rd S in Belleair Bluffs (33770), we offer same-day and next-day appointments throughout Clearwater, Largo, Seminole, Belleair, and surrounding Pinellas County cities.
+              </p>
+            </details>
+
+            <details class="group bg-zinc-900 border border-zinc-800 rounded-xl p-5 open:border-red-600/60">
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-white list-none">
+                <span>What items can you NOT take?</span>
+                <span class="text-red-500 font-black text-xl transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                We haul almost everything non-hazardous—furniture, appliances, electronics, construction debris, sheds, and yard waste. For safety and legal compliance, we cannot haul wet paint, solvents, fuel drums, asbestos, or medical waste.
+              </p>
+            </details>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FINAL CONVERSION BANNER -->
+    <section class="bg-[#cc1c1c] text-white py-14 border-t border-red-800">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight">Helping Citizens On and Off Duty.</h2>
+          <p class="text-red-100 font-semibold mt-1 text-base sm:text-lg">
+            Fast dispatch from Indian Rocks Rd, Belleair Bluffs, FL 33770 &bull; Upfront estimates &bull; Zero hassle.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="tel:+17277934857" class="bg-zinc-950 hover:bg-zinc-900 text-white font-black px-7 py-4 rounded-xl text-base transition-colors shadow-xl border border-zinc-800">
+            Call (727) 793-4857
+          </a>
+          <a href="#quote-form" class="bg-white hover:bg-zinc-100 text-zinc-950 font-black px-7 py-4 rounded-xl text-base transition-colors shadow-xl">
+            Get a Free Estimate
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-zinc-950 border-t border-zinc-800 pt-14 pb-24 sm:pb-14 text-sm text-zinc-400">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-10">
+
+      <!-- Footer Brand Lockup with ./favicon.jpg Logo -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <img src="./favicon.jpg" alt="Off Duty Junk Removal LLC Logo" width="804" height="804" loading="lazy" class="w-12 h-12 rounded-full object-cover border-2 border-[#cc1c1c] bg-white shrink-0">
+          <div>
+            <p class="font-black text-white uppercase tracking-tight text-base">Off Duty <span class="text-red-500">Junk Removal</span> LLC</p>
+            <p class="text-xs text-zinc-400">Helping Citizens On &amp; Off Duty</p>
+          </div>
+        </div>
+        <p class="leading-relaxed">
+          Firefighter-owned residential &amp; commercial junk hauling, shed demolition, and property cleanouts across Belleair Bluffs, Clearwater, Largo, and Seminole, FL.
+        </p>
+        <div class="flex items-center gap-2.5 pt-1">
+          <a href="https://maps.app.goo.gl/FwE2MvurQknsCESw6" target="_blank" rel="noopener noreferrer" aria-label="Off Duty Junk Removal LLC on Google Maps" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-zinc-300 hover:text-red-500 flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/OffDutyJunkRemoval" target="_blank" rel="noopener noreferrer" aria-label="Off Duty Junk Removal LLC on Facebook" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-zinc-300 hover:text-red-500 flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/offduty_junkremoval/" target="_blank" rel="noopener noreferrer" aria-label="Off Duty Junk Removal LLC on Instagram" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-red-500 text-zinc-300 hover:text-red-500 flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Service Areas -->
+      <div>
+        <h3 class="text-white font-black uppercase tracking-wider text-xs mb-4">Service Areas</h3>
+        <ul class="space-y-2">
+          <li>Belleair Bluffs, FL 33770</li>
+          <li>Clearwater &amp; Clearwater Beach</li>
+          <li>Largo &amp; Belleair</li>
+          <li>Seminole &amp; Indian Rocks Beach</li>
+          <li>Pinellas County, FL</li>
+        </ul>
+      </div>
+
+      <!-- Direct Contact -->
+      <div>
+        <h3 class="text-white font-black uppercase tracking-wider text-xs mb-4">Direct Dispatch</h3>
+        <ul class="space-y-2.5">
+          <li>
+            <span class="block text-xs uppercase text-zinc-500 font-bold">Phone</span>
+            <a href="tel:+17277934857" class="text-lg font-black text-red-400 hover:underline">(727) 793-4857</a>
+          </li>
+          <li>
+            <span class="block text-xs uppercase text-zinc-500 font-bold">Hours</span>
+            <span>Mon &ndash; Sat: 7:00 AM &ndash; 7:00 PM</span>
+          </li>
+          <li>
+            <span class="block text-xs uppercase text-zinc-500 font-bold">Headquarters</span>
+            <a href="https://maps.app.goo.gl/FwE2MvurQknsCESw6" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-2">128 Indian Rocks Rd S, Belleair Bluffs, FL 33770</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 mt-10 pt-6 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+      <p>&copy; <span id="current-year"></span> Off Duty Junk Removal LLC. All rights reserved.</p>
+      <p>Serving Belleair Bluffs, Clearwater, Largo &amp; Seminole, FL</p>
+    </div>
+  </footer>
+
+  <!-- ALWAYS-ACCESSIBLE FIXED CALL BUTTON -->
+  <a href="tel:+17277934857" aria-label="Call Off Duty Junk Removal LLC at (727) 793-4857" class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 bg-[#cc1c1c] hover:bg-red-500 text-white font-black text-sm sm:text-base px-5 py-3.5 rounded-full shadow-2xl shadow-black/80 border-2 border-white/90 ring-2 ring-red-600/50 transition-transform hover:scale-105 active:scale-95">
+    <span class="relative flex h-3 w-3" aria-hidden="true">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+    </span>
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+    </svg>
+    <span>Call (727) 793-4857</span>
+  </a>
+
+  <!-- VANILLA JS FULLSCREEN LIGHTBOX (Native Accessible <dialog>) -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption" class="m-auto p-0 bg-transparent max-w-5xl w-[94vw] max-h-[92vh] outline-none">
+    <div class="relative bg-zinc-950 border border-zinc-700 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      <!-- Close (X) Button -->
+      <button id="lightbox-close" type="button" autofocus aria-label="Close image preview" class="absolute top-3 right-3 z-20 w-11 h-11 rounded-full bg-zinc-950/90 hover:bg-[#cc1c1c] text-white border border-zinc-600 flex items-center justify-center transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M6 6l12 12M6 18L18 6"/>
+        </svg>
+      </button>
+
+      <!-- Image Display -->
+      <div class="relative bg-black flex items-center justify-center min-h-[45vh] max-h-[78vh]">
+        <button id="lightbox-prev" type="button" aria-label="Previous image" class="absolute left-3 z-10 w-10 h-10 rounded-full bg-zinc-950/80 hover:bg-[#cc1c1c] text-white border border-zinc-700 flex items-center justify-center transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <img id="lightbox-img" src="" alt="" class="max-h-[76vh] w-auto max-w-full object-contain select-none">
+
+        <button id="lightbox-next" type="button" aria-label="Next image" class="absolute right-3 z-10 w-10 h-10 rounded-full bg-zinc-950/80 hover:bg-[#cc1c1c] text-white border border-zinc-700 flex items-center justify-center transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <!-- Caption Bar -->
+      <div class="px-5 py-3.5 bg-zinc-900 border-t border-zinc-800 flex items-center justify-between gap-4">
+        <p id="lightbox-caption" class="text-sm font-semibold text-zinc-200"></p>
+        <span id="lightbox-counter" class="text-xs font-bold text-red-400 shrink-0"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Footer year
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 1. Mobile Navigation Drawer Toggle (Social Icons Stay Visible on Header)
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNavPanel = document.getElementById('mobile-nav-panel');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      const toggleMobileMenu = (forceClose = false) => {
+        const isOpen = !mobileNavPanel.classList.contains('hidden');
+        const nextOpen = forceClose ? false : !isOpen;
+        mobileNavPanel.classList.toggle('hidden', !nextOpen);
+        iconOpen.classList.toggle('hidden', nextOpen);
+        iconClose.classList.toggle('hidden', !nextOpen);
+        menuBtn.setAttribute('aria-expanded', String(nextOpen));
+      };
+
+      menuBtn?.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 2. Vanilla JS Lightbox for All Local Project Photos
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+
+      const triggers = Array.from(document.querySelectorAll('.lightbox-trigger'));
+      const gallery = [];
+      const seenSrcs = new Set();
+      triggers.forEach((btn) => {
+        const src = btn.getAttribute('data-src');
+        if (src && !seenSrcs.has(src)) {
+          seenSrcs.add(src);
+          const img = btn.querySelector('img');
+          gallery.push({
+            src,
+            caption: btn.getAttribute('data-caption') || (img ? img.alt : ''),
+            alt: img ? img.alt : 'Off Duty Junk Removal LLC project photo'
+          });
+        }
+      });
+
+      let currentIndex = 0;
+
+      const showSlide = (index) => {
+        if (!gallery.length) return;
+        currentIndex = (index + gallery.length) % gallery.length;
+        const item = gallery[currentIndex];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.alt;
+        lightboxCaption.textContent = item.caption;
+        lightboxCounter.textContent = `${currentIndex + 1} / ${gallery.length}`;
+      };
+
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-src');
+          const idx = gallery.findIndex((item) => item.src === src);
+          showSlide(idx >= 0 ? idx : 0);
+          lightbox.showModal();
+        });
+      });
+
+      lightboxClose.addEventListener('click', () => lightbox.close());
+      lightboxPrev.addEventListener('click', () => showSlide(currentIndex - 1));
+      lightboxNext.addEventListener('click', () => showSlide(currentIndex + 1));
+
+      lightbox.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') showSlide(currentIndex - 1);
+        if (e.key === 'ArrowRight') showSlide(currentIndex + 1);
+      });
+
+      // Light-dismiss fallback for browsers without native dialog closedby="any"
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        lightbox.addEventListener('pointerdown', (e) => {
+          pressedOutside = isOutside(e, lightbox);
+        });
+        lightbox.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutside(e, lightbox)) {
+            lightbox.close();
+          }
+        });
+      }
+
+      // 3. Lead Form Submission -> POST /api/lead (FormData with 1-4 Photos, no page reload)
+      const leadForm = document.getElementById('lead-form');
+      const leadSuccess = document.getElementById('lead-success');
+      const leadError = document.getElementById('lead-error');
+      const submitBtn = document.getElementById('lead-submit-btn');
+      const fileInput = document.getElementById('lead-files');
+      const fileStatus = document.getElementById('lead-file-status');
+
+      if (fileInput && fileStatus) {
+        fileInput.addEventListener('change', () => {
+          const count = fileInput.files ? fileInput.files.length : 0;
+          if (count === 0) {
+            fileStatus.textContent = 'Select between 1 and 4 clear photos of the items or area to be hauled.';
+            fileStatus.className = 'mt-2 text-[11px] text-zinc-400';
+          } else if (count >= 1 && count <= 4) {
+            fileStatus.textContent = `${count} photo${count > 1 ? 's' : ''} ready to upload.`;
+            fileStatus.className = 'mt-2 text-[11px] font-bold text-amber-400';
+          } else {
+            fileStatus.textContent = `${count} photos selected — Please upload between 1 and 4 photos.`;
+            fileStatus.className = 'mt-2 text-[11px] font-bold text-red-400';
+          }
+        });
+      }
+
+      if (leadForm) {
+        leadForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          leadError.classList.add('hidden');
+          leadError.textContent = '';
+
+          const name = document.getElementById('lead-name').value.trim();
+          const phone = document.getElementById('lead-phone').value.trim();
+          const service = document.getElementById('lead-service').value.trim();
+          const address = document.getElementById('lead-address').value.trim();
+          const message = document.getElementById('lead-message').value.trim();
+          const files = fileInput && fileInput.files ? Array.from(fileInput.files) : [];
+
+          if (!name || !phone || !service || !address) {
+            leadError.textContent = 'Please fill out your name, phone number, service type, and street address.';
+            leadError.classList.remove('hidden');
+            return;
+          }
+
+          if (files.length < 1 || files.length > 4) {
+            leadError.textContent = 'Please upload between 1 and 4 photos';
+            leadError.classList.remove('hidden');
+            return;
+          }
+
+          const formData = new FormData();
+          formData.append('name', name);
+          formData.append('phone', phone);
+          formData.append('service', service);
+          formData.append('address', address);
+          formData.append('message', message);
+          files.forEach((file) => {
+            formData.append('files', file);
+          });
+
+          const originalBtnHTML = submitBtn.innerHTML;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Uploading Photos & Sending...';
+
+          try {
+            const response = await fetch('/api/lead', {
+              method: 'POST',
+              body: formData
+            });
+
+            if (!response.ok) {
+              throw new Error(`Request failed with status ${response.status}`);
+            }
+
+            leadForm.classList.add('hidden');
+            leadSuccess.classList.remove('hidden');
+          } catch (err) {
+            leadError.textContent = 'Unable to send right now. Please call us directly at (727) 793-4857.';
+            leadError.classList.remove('hidden');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHTML;
+          }
+        });
+      }
+
+      // 4. Leaflet.js Interactive Service Area Map (128 Indian Rocks Rd S, Belleair Bluffs, FL 33770)
+      const initServiceMap = () => {
+        if (typeof L === 'undefined') return;
+
+        const belleairCoords = [27.9163, -82.8172];
+        const map = L.map('service-map', {
+          center: belleairCoords,
+          zoom: 11,
+          scrollWheelZoom: false
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 18
+        }).addTo(map);
+
+        // Brand Firehouse Red Translucent Service Radius (~15 km covering Clearwater, Largo, Seminole)
+        L.circle(belleairCoords, {
+          color: '#dc2626',
+          weight: 2.5,
+          fillColor: '#cc1c1c',
+          fillOpacity: 0.22,
+          radius: 15000
+        }).addTo(map);
+
+        // Custom Inline HQ Pin (No external marker images)
+        const hqIcon = L.divIcon({
+          className: '',
+          html: `<div style="width:28px;height:28px;background:#cc1c1c;border:3px solid #ffffff;border-radius:9999px;box-shadow:0 4px 12px rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;background:#ffffff;border-radius:9999px;"></div></div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+
+        L.marker(belleairCoords, { icon: hqIcon })
+          .addTo(map)
+          .bindPopup('<strong>Off Duty Junk Removal LLC</strong><br>128 Indian Rocks Rd S, Belleair Bluffs, FL 33770<br><a href="tel:+17277934857" style="color:#ef4444;font-weight:bold;">(727) 793-4857</a> &bull; <a href="https://maps.app.goo.gl/FwE2MvurQknsCESw6" target="_blank" rel="noopener noreferrer" style="color:#fbbf24;font-weight:bold;">Directions</a>')
+          .openPopup();
+      };
+
+      if (typeof L !== 'undefined') {
+        initServiceMap();
+      } else {
+        window.addEventListener('load', initServiceMap);
+      }
+    });
+  </script>
+</body>
+</html>
+```
