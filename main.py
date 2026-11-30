@@ -73,7 +73,7 @@ TENANT_EMAILS: dict[str, str] = {
 }
 
 ADMIN_ACCESS_TOKEN: str = "chc2026"
-BANNED_IPS: set[str] = {"192.168.1.100", "8.8.8.8"}
+BANNED_IPS: set[str] = {"93.123.109.247:0"}
 logger = logging.getLogger("lead_backend")
 
 # =============================================================================
